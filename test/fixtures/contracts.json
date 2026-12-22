@@ -764,5 +764,78 @@
       "receipt": "not-receipt"
     },
     "expect": "deny"
+  },
+  {
+    "connector": "presentations",
+    "operation": "slides",
+    "caller": "view",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "itemsKey": "slides"
+      }
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "presentations",
+    "operation": "slides",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "itemsKey": "slides"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "presentations",
+    "operation": "slides",
+    "caller": "view",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "itemsKey": "notes"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "presentations",
+    "operation": "transcript",
+    "caller": "view",
+    "input": {
+      "name": "Notes.txt",
+      "params": {
+        "text": "1. Welcome"
+      }
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "presentations",
+    "operation": "transcript",
+    "caller": "agent",
+    "input": {
+      "name": "Notes.txt",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "text": "1. Welcome"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "presentations",
+    "operation": "transcript",
+    "caller": "agent",
+    "input": {
+      "name": "Notes.txt",
+      "params": {
+        "text": ""
+      }
+    },
+    "expect": "deny"
   }
 ]

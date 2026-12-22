@@ -57,3 +57,9 @@ overwrite after a name collision. Wait for host approval. Confirm only ok and
 a matching digest, reopen with fresh authorization when available. Check receipt
 with the approval ID on an uncertain result. Do not replay. Stop on denial,
 unsupported content, timeout or revoked permission. Never run linked content.
+
+For a separate notes export, obtain permission to read notes first. Keep each
+requested note with its slide ID and title in final slide order. Show the exact
+transcript, ask which parts may be exported, then stage only the reviewed text
+with transcript using a .txt name and params.text. Save as a new file with the
+normal approval and receipt checks. Do not send the transcript elsewhere.

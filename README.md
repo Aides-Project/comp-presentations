@@ -38,3 +38,11 @@ Review the structural preview and warnings. The helper preserves the original la
 Select a separate destination and review Save As. Only the host writes files after approval. Replacement needs independent update permission, an unchanged source and a new approval. On failure keep the original, reopen it and review again. For an uncertain result, check the approval ID before trying anything else. Only an ok status with the expected SHA-256 confirms a save.
 
 For an optional binary round trip use a disposable Python environment with python-pptx 1.0.2, lxml 6.2.1, Pillow 11.3.0 and openpyxl 3.1.5. Run `AIDES_OFFICE=/absolute/path/to/debug/AidesOffice python test/deck.py -v` locally. The synthetic template uses shared media and an internal link. The test also checks chart and workbook values with independent readers.
+
+## Native editor
+
+Enable the editor against the same connector. Its **Source or template** field is required for existing decks only. Open **Create or add slides** to start from a blank deck or outline without a source. To edit a template, select a PPTX, check the layout IDs, then append a slide or expand an existing row to inspect shapes. Shape details show IDs, dimensions in points, content and editability. Enter the shape ID on that row. The three-slide order editor accepts a combined picture replacement. Use local Chat for other lengths and multi-step edits. The native chart uses two labels and numeric values. The table uses a header and two text rows. Review the staged warnings before saving. Each action starts from the chosen original. Reopen a saved copy to build on it.
+
+To export a transcript open **Speaker notes and text export**, read the notes, copy the selected text in the desired order, enter a new .txt name, paste and review the text, stage it and approve Save As. Editing invalidates the previous preview. Native Chat can also prepare a full transcript for review. Existing notes remain inside the PPTX unless explicitly changed. No Widget reads slides or notes.
+
+Review both locales offline using a disposable AidesDesktop binary. Run `AidesDesktop --component-preview component/views/editor.json --fixture test/fixtures/preview.json --state normal --component-language zh-Hans`. Repeat for en and the empty, error and denied states. Add translations alongside locales/en.json. Missing keys use English.

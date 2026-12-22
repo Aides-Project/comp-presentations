@@ -40,5 +40,15 @@
         "调整幻灯片顺序"
       ]
     }
+  ],
+  "views": [
+    {
+      "id": "editor",
+      "name": "Presentations",
+      "entry": "views/editor.json",
+      "requires": [
+        "connector:presentations"
+      ]
+    }
   ]
 }

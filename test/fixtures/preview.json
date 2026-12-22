@@ -1,0 +1,8 @@
+{
+  "files": {"items":[{"name":"Museum.pptx","handle":"synthetic-template"},{"name":"Cover.png","handle":"synthetic-png"}]},
+  "deck": {"items":[
+    {"id":256,"title":"Museum visits","layout":2147483649,"hasNotes":true,"notes":"","shapes":[{"id":2,"kind":"text","name":"Title","text":"Museum visits","editable":true,"x":48,"y":27,"w":864,"h":81}]},
+    {"id":257,"title":"May to June","layout":2147483650,"hasNotes":true,"notes":"","shapes":[{"id":3,"kind":"chart","name":"Visits","text":"Visits\nMay\t12\nJune\t34","editable":false,"x":48,"y":122,"w":864,"h":365}]},
+    {"id":258,"title":"Summer activities","layout":2147483650,"hasNotes":true,"notes":"","shapes":[{"id":3,"kind":"image","name":"Cover","text":"","editable":true,"x":48,"y":122,"w":864,"h":365}]}
+  ]}
+}
