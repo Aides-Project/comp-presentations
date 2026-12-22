@@ -239,5 +239,530 @@
       "params": {}
     },
     "expect": "deny"
+  },
+  {
+    "connector": "presentations",
+    "operation": "stage",
+    "caller": "agent",
+    "input": {
+      "name": "Talk.pptx",
+      "params": {
+        "edits": [
+          {
+            "op": "add",
+            "title": "Report",
+            "body": "Hello"
+          },
+          {
+            "op": "add",
+            "title": "Results",
+            "table": [
+              [
+                "Period",
+                "Visits"
+              ],
+              [
+                "May",
+                "12"
+              ]
+            ]
+          },
+          {
+            "op": "add",
+            "title": "Traffic",
+            "chart": {
+              "title": "Visits",
+              "labels": [
+                "May",
+                "June"
+              ],
+              "values": [
+                12,
+                34
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "presentations",
+    "operation": "stage",
+    "caller": "view",
+    "input": {
+      "name": "Updated.pptx",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "attachments": [
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      ],
+      "params": {
+        "edits": [
+          {
+            "op": "order",
+            "slides": [
+              258,
+              256,
+              257
+            ]
+          },
+          {
+            "op": "image",
+            "slide": 257,
+            "shape": 3,
+            "attachment": 0
+          }
+        ]
+      }
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "presentations",
+    "operation": "annotate",
+    "caller": "agent",
+    "input": {
+      "name": "Talk.pptx",
+      "params": {
+        "includeNotes": true,
+        "edits": [
+          {
+            "op": "add",
+            "title": "Review",
+            "notes": "Welcome"
+          }
+        ]
+      }
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "presentations",
+    "operation": "annotate",
+    "caller": "view",
+    "input": {
+      "name": "Talk.pptx",
+      "params": {
+        "includeNotes": true,
+        "edits": [
+          {
+            "op": "notes",
+            "slide": 256,
+            "text": "Hello"
+          }
+        ]
+      },
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "presentations",
+    "operation": "annotate",
+    "caller": "agent",
+    "input": {
+      "name": "Talk.pptx",
+      "params": {
+        "edits": [
+          {
+            "op": "add",
+            "title": "Report",
+            "body": "Hello"
+          },
+          {
+            "op": "add",
+            "title": "Results",
+            "table": [
+              [
+                "Period",
+                "Visits"
+              ],
+              [
+                "May",
+                "12"
+              ]
+            ]
+          },
+          {
+            "op": "add",
+            "title": "Traffic",
+            "chart": {
+              "title": "Visits",
+              "labels": [
+                "May",
+                "June"
+              ],
+              "values": [
+                12,
+                34
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "presentations",
+    "operation": "stage",
+    "caller": "agent",
+    "input": {
+      "name": "Talk.pptx",
+      "params": {
+        "includeNotes": true,
+        "edits": [
+          {
+            "op": "add",
+            "title": "Review",
+            "notes": "Welcome"
+          }
+        ]
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "presentations",
+    "operation": "stage",
+    "caller": "agent",
+    "input": {
+      "name": "Talk.pptx",
+      "params": {
+        "edits": []
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "presentations",
+    "operation": "stage",
+    "caller": "agent",
+    "input": {
+      "name": "Talk.pptx",
+      "params": {
+        "edits": [
+          {
+            "op": "notes",
+            "slide": 256,
+            "text": "Hello"
+          }
+        ]
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "presentations",
+    "operation": "stage",
+    "caller": "agent",
+    "input": {
+      "name": "Talk.pptx",
+      "params": {
+        "edits": [
+          {
+            "op": "add",
+            "title": "Review",
+            "notes": "Welcome"
+          }
+        ]
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "presentations",
+    "operation": "stage",
+    "caller": "agent",
+    "input": {
+      "name": "Talk.pptx",
+      "params": {
+        "edits": [
+          {
+            "op": "add",
+            "title": "x",
+            "table": [
+              []
+            ]
+          }
+        ]
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "presentations",
+    "operation": "stage",
+    "caller": "agent",
+    "input": {
+      "name": "Talk.pptx",
+      "params": {
+        "edits": [
+          {
+            "op": "add",
+            "title": "x",
+            "chart": {
+              "title": "No values",
+              "labels": [
+                "A"
+              ],
+              "values": []
+            }
+          }
+        ]
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "presentations",
+    "operation": "stage",
+    "caller": "agent",
+    "input": {
+      "name": "Talk.pptx",
+      "params": {
+        "edits": [
+          {
+            "op": "script"
+          }
+        ]
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "presentations",
+    "operation": "stage",
+    "caller": "agent",
+    "input": {
+      "name": "Talk.pptx",
+      "params": {
+        "edits": [
+          {
+            "op": "image",
+            "attachment": 15
+          }
+        ]
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "presentations",
+    "operation": "stage",
+    "caller": "agent",
+    "input": {
+      "name": "Talk.pptx",
+      "params": {
+        "edits": [
+          {
+            "op": "text",
+            "shape": -1
+          }
+        ]
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "presentations",
+    "operation": "stage",
+    "caller": "agent",
+    "input": {
+      "name": "Talk.pptx",
+      "params": {
+        "edits": [
+          {
+            "op": "add",
+            "title": "Report",
+            "body": "Hello"
+          },
+          {
+            "op": "add",
+            "title": "Results",
+            "table": [
+              [
+                "Period",
+                "Visits"
+              ],
+              [
+                "May",
+                "12"
+              ]
+            ]
+          },
+          {
+            "op": "add",
+            "title": "Traffic",
+            "chart": {
+              "title": "Visits",
+              "labels": [
+                "May",
+                "June"
+              ],
+              "values": [
+                12,
+                34
+              ]
+            }
+          }
+        ]
+      },
+      "path": "input.pptx"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "presentations",
+    "operation": "stage",
+    "caller": "automation",
+    "input": {
+      "name": "Updated.pptx",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "attachments": [
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      ],
+      "params": {
+        "edits": [
+          {
+            "op": "order",
+            "slides": [
+              258,
+              256,
+              257
+            ]
+          },
+          {
+            "op": "image",
+            "slide": 257,
+            "shape": 3,
+            "attachment": 0
+          }
+        ]
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "presentations",
+    "operation": "save",
+    "caller": "view",
+    "input": {
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "Updated.pptx",
+      "handle": {
+        "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "name": "Updated.pptx",
+        "size": 3012,
+        "kind": "staged",
+        "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "mediaType": "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+      }
+    },
+    "output": {
+      "receipt": "F7805D07-DB7B-4DE1-9B98-394712F2705A",
+      "items": [
+        {
+          "index": 0,
+          "name": "Updated.pptx",
+          "status": "ok",
+          "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "presentations",
+    "operation": "save",
+    "caller": "agent",
+    "input": {
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "Updated.pptx",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "presentations",
+    "operation": "save",
+    "caller": "agent",
+    "input": {
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "Updated.pptx",
+      "handle": {
+        "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "name": "Updated.pptx",
+        "size": 3012,
+        "kind": "external",
+        "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "mediaType": "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "presentations",
+    "operation": "save",
+    "caller": "automation",
+    "input": {
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "Updated.pptx",
+      "handle": {
+        "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "name": "Updated.pptx",
+        "size": 3012,
+        "kind": "staged",
+        "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "mediaType": "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "presentations",
+    "operation": "overwrite",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "staged": {
+        "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "name": "Updated.pptx",
+        "size": 3012,
+        "kind": "staged",
+        "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "mediaType": "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+      }
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "presentations",
+    "operation": "overwrite",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "staged": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "presentations",
+    "operation": "receipt",
+    "caller": "view",
+    "input": {
+      "receipt": "F7805D07-DB7B-4DE1-9B98-394712F2705A"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "presentations",
+    "operation": "receipt",
+    "caller": "agent",
+    "input": {
+      "receipt": "not-receipt"
+    },
+    "expect": "deny"
   }
 ]

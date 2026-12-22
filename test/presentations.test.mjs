@@ -32,3 +32,29 @@ test('Speaker access requires a separate explicit operation', () => {
   assert.deepEqual(byID.speaker.input.properties.params.required, ['includeNotes'])
   assert.deepEqual(byID.speaker.input.properties.params.properties.includeNotes.enum, [true])
 })
+
+test('Only annotate stages notes and requires opt-in', () => {
+  for (const name of ['stage','annotate']) {
+    const operation = byID[name]
+    const params = operation.input.properties.params
+    const edit = params.properties.edits.items.properties
+    assert.equal(operation.execution.profile.id, 'pptx')
+    assert.equal(params.required.includes('includeNotes'), name === 'annotate')
+    assert.equal(edit.op.enum.includes('notes'), name === 'annotate')
+    assert.equal('notes' in edit, name === 'annotate')
+    assert.equal(edit.table.maxItems, 24)
+    assert.equal(edit.chart.properties.labels.maxItems, 64)
+    assert.deepEqual(operation.effects, ['read'])
+  }
+})
+
+test('Save and replacement are distinct host writes with a full staged object', () => {
+  assert.deepEqual(connector.operations.filter(op => !op.effects.includes('read')).map(op => op.id), ['save','overwrite'])
+  assert.deepEqual(byID.save.effects, ['create'])
+  assert.deepEqual(byID.overwrite.effects, ['update'])
+  const staged = byID.stage.output.properties.file
+  assert.deepEqual(byID.save.input.properties.handle, staged)
+  assert.deepEqual(byID.overwrite.input.properties.staged, staged)
+  assert.deepEqual(staged.properties.kind.enum, ['staged'])
+  assert.equal(byID.receipt.execution.profile.id, 'receipt')
+})

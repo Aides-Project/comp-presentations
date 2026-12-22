@@ -3,3 +3,4 @@
 ## 1.0.0
 
 - Inspect PPTX slides, layouts and individual shape IDs offline. Request speaker notes separately.
+- Stage original or template decks with ordered changes, notes, PNG, tables and chart data. Save by host approval and verify receipts.
