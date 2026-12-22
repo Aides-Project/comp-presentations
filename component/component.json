@@ -3,7 +3,7 @@
   "id": "presentations",
   "name": "Presentations",
   "version": "1.0.0",
-  "minAidesVersion": "0.9.0",
+  "minAidesVersion": "0.8.0",
   "description": "Create and review PowerPoint decks offline with template layouts, charts and optional speaker notes.",
   "license": "MIT",
   "keywords": [

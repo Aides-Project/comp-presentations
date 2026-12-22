@@ -1,6 +1,6 @@
 # Presentations
 
-Review an authorized PPTX in Aides 0.9.0 or later with file and format v1 support and the host Office helper. Enable the connector and Skill in one Area, grant listing and reading for the selected input, then try “Outline these slides and flag text that may overflow.” Notes have a separate operation. Leave it disabled unless you want the whole deck’s notes included.
+Review an authorized PPTX in Aides 0.8.0 or later with file and format v1 support and the host Office helper. Enable the connector and Skill in one Area, grant listing and reading for the selected input, then try “Outline these slides and flag text that may overflow.” Notes have a separate operation. Leave it disabled unless you want the whole deck’s notes included.
 
 No network connection, account, script, scheduled task or private data store is required. Removing a binding stops access. Uninstalling leaves the selected files in place. This initial version has no migration.
 
