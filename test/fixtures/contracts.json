@@ -1,0 +1,243 @@
+[
+  {
+    "connector": "presentations",
+    "operation": "files",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "items": [],
+      "more": false,
+      "offset": 0,
+      "directory": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "presentations",
+    "operation": "files",
+    "caller": "agent",
+    "input": {
+      "limit": 201
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "presentations",
+    "operation": "outline",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {}
+    },
+    "output": {
+      "result": {
+        "width": 960,
+        "height": 540,
+        "layouts": [
+          {
+            "id": 2147483649,
+            "name": "Blank"
+          }
+        ],
+        "slides": [
+          {
+            "id": 256,
+            "layout": 2147483649,
+            "title": "Review",
+            "hasNotes": true,
+            "notes": "",
+            "shapes": [
+              {
+                "id": 2,
+                "kind": "text",
+                "name": "Title",
+                "text": "Review",
+                "editable": true,
+                "x": 48,
+                "y": 27,
+                "w": 864,
+                "h": 81
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          "structure-only",
+          "fonts-unverified"
+        ]
+      }
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "presentations",
+    "operation": "outline",
+    "caller": "view",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {}
+    },
+    "output": {
+      "result": {
+        "width": 960,
+        "height": 540,
+        "layouts": [
+          {
+            "id": 2147483649,
+            "name": "Blank"
+          }
+        ],
+        "slides": [
+          {
+            "id": 256,
+            "layout": 2147483649,
+            "title": "Review",
+            "hasNotes": true,
+            "notes": "Private",
+            "shapes": [
+              {
+                "id": 2,
+                "kind": "text",
+                "name": "Title",
+                "text": "Review",
+                "editable": true,
+                "x": 48,
+                "y": 27,
+                "w": 864,
+                "h": 81
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          "structure-only",
+          "fonts-unverified"
+        ]
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "presentations",
+    "operation": "outline",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "includeNotes": true
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "presentations",
+    "operation": "speaker",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {}
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "presentations",
+    "operation": "speaker",
+    "caller": "view",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "includeNotes": true
+      }
+    },
+    "output": {
+      "result": {
+        "width": 960,
+        "height": 540,
+        "layouts": [
+          {
+            "id": 2147483649,
+            "name": "Blank"
+          }
+        ],
+        "slides": [
+          {
+            "id": 256,
+            "layout": 2147483649,
+            "title": "Review",
+            "hasNotes": true,
+            "notes": "Welcome",
+            "shapes": [
+              {
+                "id": 2,
+                "kind": "text",
+                "name": "Title",
+                "text": "Review",
+                "editable": true,
+                "x": 48,
+                "y": 27,
+                "w": 864,
+                "h": 81
+              }
+            ]
+          }
+        ],
+        "warnings": [
+          "structure-only",
+          "fonts-unverified"
+        ]
+      }
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "presentations",
+    "operation": "outline",
+    "caller": "script",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {}
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "presentations",
+    "operation": "outline",
+    "caller": "widget",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {}
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "presentations",
+    "operation": "outline",
+    "caller": "automation",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {}
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "presentations",
+    "operation": "outline",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {},
+      "path": "source.pptx"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "presentations",
+    "operation": "outline",
+    "caller": "agent",
+    "input": {
+      "handle": "bad",
+      "params": {}
+    },
+    "expect": "deny"
+  }
+]
