@@ -1,0 +1,2082 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.keynote.name",
+  "accessibility": "@l10n:keynote.access",
+  "emptyState": "@l10n:keynote.empty",
+  "errorState": "@l10n:keynote.error",
+  "state": {
+    "slide": 1,
+    "name": "",
+    "offset": 0,
+    "theme": "",
+    "newName": "",
+    "newLayout": "",
+    "newTitle": "",
+    "newBody": "",
+    "newNotes": "",
+    "addLayout": "",
+    "addTitle": "",
+    "addBody": "",
+    "addNotes": "",
+    "after": 1,
+    "layout": "",
+    "part": "title",
+    "text": "",
+    "notes": "",
+    "x": 0,
+    "y": 0,
+    "width": 320,
+    "height": 180,
+    "rows": "",
+    "kind": "bar",
+    "format": "pdf",
+    "exportName": ""
+  },
+  "dataSources": [],
+  "actions": [
+    {
+      "id": "templates",
+      "name": "@l10n:keynote.action.templates",
+      "operation": "templates",
+      "input": {
+        "offset": "$state.offset"
+      }
+    },
+    {
+      "id": "create",
+      "name": "@l10n:keynote.action.create",
+      "operation": "create",
+      "input": {
+        "name": "$state.newName",
+        "theme": "$state.theme",
+        "layout": "$state.newLayout",
+        "title": "$state.newTitle",
+        "body": "$state.newBody",
+        "notes": "$state.newNotes"
+      }
+    },
+    {
+      "id": "inspect",
+      "name": "@l10n:keynote.action.inspect",
+      "operation": "inspect",
+      "input": {
+        "slide": "$state.slide",
+        "includeNotes": false
+      }
+    },
+    {
+      "id": "inspectnotes",
+      "name": "@l10n:keynote.action.inspectnotes",
+      "operation": "inspect",
+      "input": {
+        "slide": "$state.slide",
+        "includeNotes": true
+      }
+    },
+    {
+      "id": "open",
+      "name": "@l10n:keynote.action.open",
+      "operation": "open",
+      "input": {
+        "version": "$result.version"
+      }
+    },
+    {
+      "id": "savecopy",
+      "name": "@l10n:keynote.action.savecopy",
+      "operation": "savecopy",
+      "input": {
+        "version": "$result.version",
+        "name": "$state.name"
+      }
+    },
+    {
+      "id": "export",
+      "name": "@l10n:keynote.action.export",
+      "operation": "export",
+      "input": {
+        "version": "$result.version",
+        "name": "$state.exportName",
+        "format": "$state.format"
+      }
+    },
+    {
+      "id": "addslide",
+      "name": "@l10n:keynote.action.addslide",
+      "operation": "addslide",
+      "input": {
+        "version": "$result.version",
+        "name": "$state.name",
+        "layout": "$state.addLayout",
+        "title": "$state.addTitle",
+        "body": "$state.addBody",
+        "notes": "$state.addNotes"
+      }
+    },
+    {
+      "id": "duplicate",
+      "name": "@l10n:keynote.action.duplicate",
+      "operation": "duplicate",
+      "input": {
+        "version": "$result.version",
+        "name": "$state.name",
+        "slide": "$state.slide",
+        "after": "$state.after"
+      }
+    },
+    {
+      "id": "reorder",
+      "name": "@l10n:keynote.action.reorder",
+      "operation": "reorder",
+      "input": {
+        "version": "$result.version",
+        "name": "$state.name",
+        "slide": "$state.slide",
+        "after": "$state.after"
+      }
+    },
+    {
+      "id": "layout",
+      "name": "@l10n:keynote.action.layout",
+      "operation": "layout",
+      "input": {
+        "version": "$result.version",
+        "name": "$state.name",
+        "slide": "$state.slide",
+        "layout": "$state.layout"
+      }
+    },
+    {
+      "id": "text",
+      "name": "@l10n:keynote.action.text",
+      "operation": "text",
+      "input": {
+        "version": "$result.version",
+        "name": "$state.name",
+        "slide": "$state.slide",
+        "part": "$state.part",
+        "text": "$state.text"
+      }
+    },
+    {
+      "id": "cleartext",
+      "name": "@l10n:keynote.action.cleartext",
+      "operation": "text",
+      "input": {
+        "version": "$result.version",
+        "name": "$state.name",
+        "slide": "$state.slide",
+        "part": "$state.part",
+        "text": ""
+      }
+    },
+    {
+      "id": "notes",
+      "name": "@l10n:keynote.action.notes",
+      "operation": "notes",
+      "input": {
+        "version": "$result.version",
+        "name": "$state.name",
+        "slide": "$state.slide",
+        "text": "$state.notes"
+      }
+    },
+    {
+      "id": "clearnotes",
+      "name": "@l10n:keynote.action.clearnotes",
+      "operation": "notes",
+      "input": {
+        "version": "$result.version",
+        "name": "$state.name",
+        "slide": "$state.slide",
+        "text": ""
+      }
+    },
+    {
+      "id": "image",
+      "name": "@l10n:keynote.action.image",
+      "operation": "image",
+      "input": {
+        "version": "$result.version",
+        "name": "$state.name",
+        "slide": "$state.slide",
+        "x": "$state.x",
+        "y": "$state.y",
+        "width": "$state.width",
+        "height": "$state.height"
+      }
+    },
+    {
+      "id": "table",
+      "name": "@l10n:keynote.action.table",
+      "operation": "table",
+      "input": {
+        "version": "$result.version",
+        "name": "$state.name",
+        "slide": "$state.slide",
+        "rows": "$state.rows"
+      }
+    },
+    {
+      "id": "chart",
+      "name": "@l10n:keynote.action.chart",
+      "operation": "chart",
+      "input": {
+        "version": "$result.version",
+        "name": "$state.name",
+        "slide": "$state.slide",
+        "kind": "$state.kind",
+        "rows": "$state.rows"
+      }
+    },
+    {
+      "id": "present",
+      "name": "@l10n:keynote.action.present",
+      "operation": "present",
+      "input": {
+        "version": "$result.version",
+        "slide": "$state.slide"
+      }
+    },
+    {
+      "id": "previous",
+      "name": "@l10n:keynote.action.previous",
+      "operation": "previous",
+      "input": {}
+    },
+    {
+      "id": "next",
+      "name": "@l10n:keynote.action.next",
+      "operation": "next",
+      "input": {}
+    },
+    {
+      "id": "stop",
+      "name": "@l10n:keynote.action.stop",
+      "operation": "stop",
+      "input": {}
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:connector.applekeynote.name"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:keynote.note.scope"
+    },
+    {
+      "type": "sheet",
+      "title": "@l10n:keynote.sheet.create",
+      "children": [
+        {
+          "type": "binding",
+          "title": "@l10n:connector.applekeynote.name"
+        },
+        {
+          "type": "text",
+          "text": "@l10n:keynote.note.theme"
+        },
+        {
+          "type": "number",
+          "id": "offset",
+          "title": "@l10n:keynote.field.offset",
+          "required": true,
+          "integer": true
+        },
+        {
+          "type": "button",
+          "action": "templates",
+          "title": "@l10n:keynote.action.templates"
+        },
+        {
+          "type": "result",
+          "action": "templates",
+          "title": "@l10n:keynote.result.templates",
+          "itemsKey": "items",
+          "fields": [
+            "name",
+            "id"
+          ],
+          "columns": {
+            "name": {
+              "label": "@l10n:keynote.column.themeName"
+            },
+            "id": {
+              "label": "@l10n:keynote.column.id"
+            }
+          }
+        },
+        {
+          "type": "input",
+          "id": "theme",
+          "title": "@l10n:keynote.field.theme"
+        },
+        {
+          "type": "input",
+          "id": "newName",
+          "title": "@l10n:keynote.field.newName",
+          "required": true
+        },
+        {
+          "type": "input",
+          "id": "newLayout",
+          "title": "@l10n:keynote.field.newLayout"
+        },
+        {
+          "type": "input",
+          "id": "newTitle",
+          "title": "@l10n:keynote.field.newTitle"
+        },
+        {
+          "type": "multiline",
+          "id": "newBody",
+          "title": "@l10n:keynote.field.newBody"
+        },
+        {
+          "type": "multiline",
+          "id": "newNotes",
+          "title": "@l10n:keynote.field.newNotes"
+        },
+        {
+          "type": "button",
+          "action": "create",
+          "title": "@l10n:keynote.action.create"
+        },
+        {
+          "type": "result",
+          "action": "create",
+          "title": "@l10n:keynote.result.saved",
+          "fields": [
+            "name",
+            "slides",
+            "state"
+          ],
+          "columns": {
+            "name": {
+              "label": "@l10n:keynote.column.name"
+            },
+            "slides": {
+              "label": "@l10n:keynote.column.slides"
+            },
+            "state": {
+              "label": "@l10n:keynote.column.state"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "form",
+      "title": "@l10n:keynote.section.inspect",
+      "children": [
+        {
+          "type": "number",
+          "id": "slide",
+          "title": "@l10n:keynote.field.slide",
+          "required": true,
+          "integer": true
+        },
+        {
+          "type": "button",
+          "action": "inspect",
+          "title": "@l10n:keynote.action.inspect"
+        },
+        {
+          "type": "result",
+          "action": "inspect",
+          "title": "@l10n:keynote.result.review",
+          "fields": [
+            "slide",
+            "slides",
+            "skipped",
+            "title",
+            "body",
+            "layout",
+            "layouts",
+            "theme",
+            "images",
+            "tables",
+            "charts",
+            "width",
+            "height"
+          ],
+          "columns": {
+            "slide": {
+              "label": "@l10n:keynote.column.slide"
+            },
+            "slides": {
+              "label": "@l10n:keynote.column.slides"
+            },
+            "skipped": {
+              "label": "@l10n:keynote.column.skipped"
+            },
+            "title": {
+              "label": "@l10n:keynote.column.title"
+            },
+            "body": {
+              "label": "@l10n:keynote.column.body"
+            },
+            "layout": {
+              "label": "@l10n:keynote.column.layout"
+            },
+            "layouts": {
+              "label": "@l10n:keynote.column.layouts"
+            },
+            "theme": {
+              "label": "@l10n:keynote.column.theme"
+            },
+            "images": {
+              "label": "@l10n:keynote.column.images"
+            },
+            "tables": {
+              "label": "@l10n:keynote.column.tables"
+            },
+            "charts": {
+              "label": "@l10n:keynote.column.charts"
+            },
+            "width": {
+              "label": "@l10n:keynote.column.width"
+            },
+            "height": {
+              "label": "@l10n:keynote.column.height"
+            }
+          }
+        },
+        {
+          "type": "button",
+          "action": "inspectnotes",
+          "title": "@l10n:keynote.action.inspectnotes"
+        },
+        {
+          "type": "result",
+          "action": "inspectnotes",
+          "title": "@l10n:keynote.result.withNotes",
+          "fields": [
+            "slide",
+            "slides",
+            "skipped",
+            "title",
+            "body",
+            "layout",
+            "layouts",
+            "theme",
+            "images",
+            "tables",
+            "charts",
+            "width",
+            "height",
+            "notes"
+          ],
+          "columns": {
+            "slide": {
+              "label": "@l10n:keynote.column.slide"
+            },
+            "slides": {
+              "label": "@l10n:keynote.column.slides"
+            },
+            "skipped": {
+              "label": "@l10n:keynote.column.skipped"
+            },
+            "title": {
+              "label": "@l10n:keynote.column.title"
+            },
+            "body": {
+              "label": "@l10n:keynote.column.body"
+            },
+            "layout": {
+              "label": "@l10n:keynote.column.layout"
+            },
+            "layouts": {
+              "label": "@l10n:keynote.column.layouts"
+            },
+            "theme": {
+              "label": "@l10n:keynote.column.theme"
+            },
+            "images": {
+              "label": "@l10n:keynote.column.images"
+            },
+            "tables": {
+              "label": "@l10n:keynote.column.tables"
+            },
+            "charts": {
+              "label": "@l10n:keynote.column.charts"
+            },
+            "width": {
+              "label": "@l10n:keynote.column.width"
+            },
+            "height": {
+              "label": "@l10n:keynote.column.height"
+            },
+            "notes": {
+              "label": "@l10n:keynote.column.notes"
+            }
+          }
+        },
+        {
+          "type": "button",
+          "action": "open",
+          "title": "@l10n:keynote.action.open"
+        },
+        {
+          "type": "result",
+          "action": "open",
+          "title": "@l10n:keynote.result.open",
+          "fields": [
+            "status",
+            "slides"
+          ],
+          "columns": {
+            "status": {
+              "label": "@l10n:keynote.column.status"
+            },
+            "slides": {
+              "label": "@l10n:keynote.column.slides"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "@l10n:keynote.section.copy",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:keynote.note.copies"
+        },
+        {
+          "type": "sheet",
+          "title": "@l10n:keynote.sheet.copy",
+          "children": [
+            {
+              "type": "binding",
+              "title": "@l10n:connector.applekeynote.name"
+            },
+            {
+              "type": "text",
+              "text": "@l10n:keynote.note.review"
+            },
+            {
+              "type": "number",
+              "id": "slide",
+              "title": "@l10n:keynote.field.slide",
+              "required": true,
+              "integer": true
+            },
+            {
+              "type": "input",
+              "id": "name",
+              "title": "@l10n:keynote.field.name",
+              "required": true
+            },
+            {
+              "type": "button",
+              "action": "inspect",
+              "title": "@l10n:keynote.action.inspect"
+            },
+            {
+              "type": "result",
+              "action": "inspect",
+              "title": "@l10n:keynote.result.review",
+              "fields": [
+                "slide",
+                "slides",
+                "skipped",
+                "title",
+                "body",
+                "layout",
+                "layouts",
+                "theme",
+                "images",
+                "tables",
+                "charts",
+                "width",
+                "height"
+              ],
+              "columns": {
+                "slide": {
+                  "label": "@l10n:keynote.column.slide"
+                },
+                "slides": {
+                  "label": "@l10n:keynote.column.slides"
+                },
+                "skipped": {
+                  "label": "@l10n:keynote.column.skipped"
+                },
+                "title": {
+                  "label": "@l10n:keynote.column.title"
+                },
+                "body": {
+                  "label": "@l10n:keynote.column.body"
+                },
+                "layout": {
+                  "label": "@l10n:keynote.column.layout"
+                },
+                "layouts": {
+                  "label": "@l10n:keynote.column.layouts"
+                },
+                "theme": {
+                  "label": "@l10n:keynote.column.theme"
+                },
+                "images": {
+                  "label": "@l10n:keynote.column.images"
+                },
+                "tables": {
+                  "label": "@l10n:keynote.column.tables"
+                },
+                "charts": {
+                  "label": "@l10n:keynote.column.charts"
+                },
+                "width": {
+                  "label": "@l10n:keynote.column.width"
+                },
+                "height": {
+                  "label": "@l10n:keynote.column.height"
+                }
+              }
+            },
+            {
+              "type": "button",
+              "action": "savecopy",
+              "title": "@l10n:keynote.action.savecopy"
+            },
+            {
+              "type": "result",
+              "action": "savecopy",
+              "title": "@l10n:keynote.result.saved",
+              "fields": [
+                "name",
+                "slides",
+                "state"
+              ],
+              "columns": {
+                "name": {
+                  "label": "@l10n:keynote.column.name"
+                },
+                "slides": {
+                  "label": "@l10n:keynote.column.slides"
+                },
+                "state": {
+                  "label": "@l10n:keynote.column.state"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "sheet",
+          "title": "@l10n:keynote.sheet.append",
+          "children": [
+            {
+              "type": "binding",
+              "title": "@l10n:connector.applekeynote.name"
+            },
+            {
+              "type": "text",
+              "text": "@l10n:keynote.note.review"
+            },
+            {
+              "type": "number",
+              "id": "slide",
+              "title": "@l10n:keynote.field.slide",
+              "required": true,
+              "integer": true
+            },
+            {
+              "type": "input",
+              "id": "name",
+              "title": "@l10n:keynote.field.name",
+              "required": true
+            },
+            {
+              "type": "text",
+              "text": "@l10n:keynote.note.layout"
+            },
+            {
+              "type": "input",
+              "id": "addLayout",
+              "title": "@l10n:keynote.field.addLayout",
+              "required": true
+            },
+            {
+              "type": "input",
+              "id": "addTitle",
+              "title": "@l10n:keynote.field.addTitle"
+            },
+            {
+              "type": "multiline",
+              "id": "addBody",
+              "title": "@l10n:keynote.field.addBody"
+            },
+            {
+              "type": "multiline",
+              "id": "addNotes",
+              "title": "@l10n:keynote.field.addNotes"
+            },
+            {
+              "type": "button",
+              "action": "inspect",
+              "title": "@l10n:keynote.action.inspect"
+            },
+            {
+              "type": "result",
+              "action": "inspect",
+              "title": "@l10n:keynote.result.review",
+              "fields": [
+                "slide",
+                "slides",
+                "skipped",
+                "title",
+                "body",
+                "layout",
+                "layouts",
+                "theme",
+                "images",
+                "tables",
+                "charts",
+                "width",
+                "height"
+              ],
+              "columns": {
+                "slide": {
+                  "label": "@l10n:keynote.column.slide"
+                },
+                "slides": {
+                  "label": "@l10n:keynote.column.slides"
+                },
+                "skipped": {
+                  "label": "@l10n:keynote.column.skipped"
+                },
+                "title": {
+                  "label": "@l10n:keynote.column.title"
+                },
+                "body": {
+                  "label": "@l10n:keynote.column.body"
+                },
+                "layout": {
+                  "label": "@l10n:keynote.column.layout"
+                },
+                "layouts": {
+                  "label": "@l10n:keynote.column.layouts"
+                },
+                "theme": {
+                  "label": "@l10n:keynote.column.theme"
+                },
+                "images": {
+                  "label": "@l10n:keynote.column.images"
+                },
+                "tables": {
+                  "label": "@l10n:keynote.column.tables"
+                },
+                "charts": {
+                  "label": "@l10n:keynote.column.charts"
+                },
+                "width": {
+                  "label": "@l10n:keynote.column.width"
+                },
+                "height": {
+                  "label": "@l10n:keynote.column.height"
+                }
+              }
+            },
+            {
+              "type": "button",
+              "action": "addslide",
+              "title": "@l10n:keynote.action.addslide"
+            },
+            {
+              "type": "result",
+              "action": "addslide",
+              "title": "@l10n:keynote.result.saved",
+              "fields": [
+                "name",
+                "slides",
+                "state"
+              ],
+              "columns": {
+                "name": {
+                  "label": "@l10n:keynote.column.name"
+                },
+                "slides": {
+                  "label": "@l10n:keynote.column.slides"
+                },
+                "state": {
+                  "label": "@l10n:keynote.column.state"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "sheet",
+          "title": "@l10n:keynote.sheet.order",
+          "children": [
+            {
+              "type": "binding",
+              "title": "@l10n:connector.applekeynote.name"
+            },
+            {
+              "type": "text",
+              "text": "@l10n:keynote.note.review"
+            },
+            {
+              "type": "number",
+              "id": "slide",
+              "title": "@l10n:keynote.field.slide",
+              "required": true,
+              "integer": true
+            },
+            {
+              "type": "input",
+              "id": "name",
+              "title": "@l10n:keynote.field.name",
+              "required": true
+            },
+            {
+              "type": "text",
+              "text": "@l10n:keynote.note.order"
+            },
+            {
+              "type": "number",
+              "id": "after",
+              "title": "@l10n:keynote.field.after",
+              "required": true,
+              "integer": true
+            },
+            {
+              "type": "button",
+              "action": "inspect",
+              "title": "@l10n:keynote.action.inspect"
+            },
+            {
+              "type": "result",
+              "action": "inspect",
+              "title": "@l10n:keynote.result.review",
+              "fields": [
+                "slide",
+                "slides",
+                "skipped",
+                "title",
+                "body",
+                "layout",
+                "layouts",
+                "theme",
+                "images",
+                "tables",
+                "charts",
+                "width",
+                "height"
+              ],
+              "columns": {
+                "slide": {
+                  "label": "@l10n:keynote.column.slide"
+                },
+                "slides": {
+                  "label": "@l10n:keynote.column.slides"
+                },
+                "skipped": {
+                  "label": "@l10n:keynote.column.skipped"
+                },
+                "title": {
+                  "label": "@l10n:keynote.column.title"
+                },
+                "body": {
+                  "label": "@l10n:keynote.column.body"
+                },
+                "layout": {
+                  "label": "@l10n:keynote.column.layout"
+                },
+                "layouts": {
+                  "label": "@l10n:keynote.column.layouts"
+                },
+                "theme": {
+                  "label": "@l10n:keynote.column.theme"
+                },
+                "images": {
+                  "label": "@l10n:keynote.column.images"
+                },
+                "tables": {
+                  "label": "@l10n:keynote.column.tables"
+                },
+                "charts": {
+                  "label": "@l10n:keynote.column.charts"
+                },
+                "width": {
+                  "label": "@l10n:keynote.column.width"
+                },
+                "height": {
+                  "label": "@l10n:keynote.column.height"
+                }
+              }
+            },
+            {
+              "type": "button",
+              "action": "duplicate",
+              "title": "@l10n:keynote.action.duplicate"
+            },
+            {
+              "type": "result",
+              "action": "duplicate",
+              "title": "@l10n:keynote.result.saved",
+              "fields": [
+                "name",
+                "slides",
+                "state"
+              ],
+              "columns": {
+                "name": {
+                  "label": "@l10n:keynote.column.name"
+                },
+                "slides": {
+                  "label": "@l10n:keynote.column.slides"
+                },
+                "state": {
+                  "label": "@l10n:keynote.column.state"
+                }
+              }
+            },
+            {
+              "type": "button",
+              "action": "reorder",
+              "title": "@l10n:keynote.action.reorder"
+            },
+            {
+              "type": "result",
+              "action": "reorder",
+              "title": "@l10n:keynote.result.saved",
+              "fields": [
+                "name",
+                "slides",
+                "state"
+              ],
+              "columns": {
+                "name": {
+                  "label": "@l10n:keynote.column.name"
+                },
+                "slides": {
+                  "label": "@l10n:keynote.column.slides"
+                },
+                "state": {
+                  "label": "@l10n:keynote.column.state"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "sheet",
+          "title": "@l10n:keynote.sheet.layout",
+          "children": [
+            {
+              "type": "binding",
+              "title": "@l10n:connector.applekeynote.name"
+            },
+            {
+              "type": "text",
+              "text": "@l10n:keynote.note.review"
+            },
+            {
+              "type": "number",
+              "id": "slide",
+              "title": "@l10n:keynote.field.slide",
+              "required": true,
+              "integer": true
+            },
+            {
+              "type": "input",
+              "id": "name",
+              "title": "@l10n:keynote.field.name",
+              "required": true
+            },
+            {
+              "type": "text",
+              "text": "@l10n:keynote.note.layout"
+            },
+            {
+              "type": "input",
+              "id": "layout",
+              "title": "@l10n:keynote.field.layout",
+              "required": true
+            },
+            {
+              "type": "button",
+              "action": "inspect",
+              "title": "@l10n:keynote.action.inspect"
+            },
+            {
+              "type": "result",
+              "action": "inspect",
+              "title": "@l10n:keynote.result.review",
+              "fields": [
+                "slide",
+                "slides",
+                "skipped",
+                "title",
+                "body",
+                "layout",
+                "layouts",
+                "theme",
+                "images",
+                "tables",
+                "charts",
+                "width",
+                "height"
+              ],
+              "columns": {
+                "slide": {
+                  "label": "@l10n:keynote.column.slide"
+                },
+                "slides": {
+                  "label": "@l10n:keynote.column.slides"
+                },
+                "skipped": {
+                  "label": "@l10n:keynote.column.skipped"
+                },
+                "title": {
+                  "label": "@l10n:keynote.column.title"
+                },
+                "body": {
+                  "label": "@l10n:keynote.column.body"
+                },
+                "layout": {
+                  "label": "@l10n:keynote.column.layout"
+                },
+                "layouts": {
+                  "label": "@l10n:keynote.column.layouts"
+                },
+                "theme": {
+                  "label": "@l10n:keynote.column.theme"
+                },
+                "images": {
+                  "label": "@l10n:keynote.column.images"
+                },
+                "tables": {
+                  "label": "@l10n:keynote.column.tables"
+                },
+                "charts": {
+                  "label": "@l10n:keynote.column.charts"
+                },
+                "width": {
+                  "label": "@l10n:keynote.column.width"
+                },
+                "height": {
+                  "label": "@l10n:keynote.column.height"
+                }
+              }
+            },
+            {
+              "type": "button",
+              "action": "layout",
+              "title": "@l10n:keynote.action.layout"
+            },
+            {
+              "type": "result",
+              "action": "layout",
+              "title": "@l10n:keynote.result.saved",
+              "fields": [
+                "name",
+                "slides",
+                "state"
+              ],
+              "columns": {
+                "name": {
+                  "label": "@l10n:keynote.column.name"
+                },
+                "slides": {
+                  "label": "@l10n:keynote.column.slides"
+                },
+                "state": {
+                  "label": "@l10n:keynote.column.state"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "sheet",
+          "title": "@l10n:keynote.sheet.text",
+          "children": [
+            {
+              "type": "binding",
+              "title": "@l10n:connector.applekeynote.name"
+            },
+            {
+              "type": "text",
+              "text": "@l10n:keynote.note.review"
+            },
+            {
+              "type": "number",
+              "id": "slide",
+              "title": "@l10n:keynote.field.slide",
+              "required": true,
+              "integer": true
+            },
+            {
+              "type": "input",
+              "id": "name",
+              "title": "@l10n:keynote.field.name",
+              "required": true
+            },
+            {
+              "type": "text",
+              "text": "@l10n:keynote.note.text"
+            },
+            {
+              "type": "picker",
+              "id": "part",
+              "title": "@l10n:keynote.field.part",
+              "required": true,
+              "options": [
+                "title",
+                "body"
+              ],
+              "optionLabels": [
+                "@l10n:keynote.option.title",
+                "@l10n:keynote.option.body"
+              ]
+            },
+            {
+              "type": "multiline",
+              "id": "text",
+              "title": "@l10n:keynote.field.text",
+              "required": true
+            },
+            {
+              "type": "button",
+              "action": "inspect",
+              "title": "@l10n:keynote.action.inspect"
+            },
+            {
+              "type": "result",
+              "action": "inspect",
+              "title": "@l10n:keynote.result.review",
+              "fields": [
+                "slide",
+                "slides",
+                "skipped",
+                "title",
+                "body",
+                "layout",
+                "layouts",
+                "theme",
+                "images",
+                "tables",
+                "charts",
+                "width",
+                "height"
+              ],
+              "columns": {
+                "slide": {
+                  "label": "@l10n:keynote.column.slide"
+                },
+                "slides": {
+                  "label": "@l10n:keynote.column.slides"
+                },
+                "skipped": {
+                  "label": "@l10n:keynote.column.skipped"
+                },
+                "title": {
+                  "label": "@l10n:keynote.column.title"
+                },
+                "body": {
+                  "label": "@l10n:keynote.column.body"
+                },
+                "layout": {
+                  "label": "@l10n:keynote.column.layout"
+                },
+                "layouts": {
+                  "label": "@l10n:keynote.column.layouts"
+                },
+                "theme": {
+                  "label": "@l10n:keynote.column.theme"
+                },
+                "images": {
+                  "label": "@l10n:keynote.column.images"
+                },
+                "tables": {
+                  "label": "@l10n:keynote.column.tables"
+                },
+                "charts": {
+                  "label": "@l10n:keynote.column.charts"
+                },
+                "width": {
+                  "label": "@l10n:keynote.column.width"
+                },
+                "height": {
+                  "label": "@l10n:keynote.column.height"
+                }
+              }
+            },
+            {
+              "type": "button",
+              "action": "text",
+              "title": "@l10n:keynote.action.text"
+            },
+            {
+              "type": "result",
+              "action": "text",
+              "title": "@l10n:keynote.result.saved",
+              "fields": [
+                "name",
+                "slides",
+                "state"
+              ],
+              "columns": {
+                "name": {
+                  "label": "@l10n:keynote.column.name"
+                },
+                "slides": {
+                  "label": "@l10n:keynote.column.slides"
+                },
+                "state": {
+                  "label": "@l10n:keynote.column.state"
+                }
+              }
+            },
+            {
+              "type": "button",
+              "action": "cleartext",
+              "title": "@l10n:keynote.action.cleartext"
+            },
+            {
+              "type": "result",
+              "action": "cleartext",
+              "title": "@l10n:keynote.result.saved",
+              "fields": [
+                "name",
+                "slides",
+                "state"
+              ],
+              "columns": {
+                "name": {
+                  "label": "@l10n:keynote.column.name"
+                },
+                "slides": {
+                  "label": "@l10n:keynote.column.slides"
+                },
+                "state": {
+                  "label": "@l10n:keynote.column.state"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "sheet",
+          "title": "@l10n:keynote.sheet.notes",
+          "children": [
+            {
+              "type": "binding",
+              "title": "@l10n:connector.applekeynote.name"
+            },
+            {
+              "type": "text",
+              "text": "@l10n:keynote.note.review"
+            },
+            {
+              "type": "number",
+              "id": "slide",
+              "title": "@l10n:keynote.field.slide",
+              "required": true,
+              "integer": true
+            },
+            {
+              "type": "input",
+              "id": "name",
+              "title": "@l10n:keynote.field.name",
+              "required": true
+            },
+            {
+              "type": "multiline",
+              "id": "notes",
+              "title": "@l10n:keynote.field.notes",
+              "required": true
+            },
+            {
+              "type": "button",
+              "action": "inspect",
+              "title": "@l10n:keynote.action.inspect"
+            },
+            {
+              "type": "result",
+              "action": "inspect",
+              "title": "@l10n:keynote.result.review",
+              "fields": [
+                "slide",
+                "slides",
+                "skipped",
+                "title",
+                "body",
+                "layout",
+                "layouts",
+                "theme",
+                "images",
+                "tables",
+                "charts",
+                "width",
+                "height"
+              ],
+              "columns": {
+                "slide": {
+                  "label": "@l10n:keynote.column.slide"
+                },
+                "slides": {
+                  "label": "@l10n:keynote.column.slides"
+                },
+                "skipped": {
+                  "label": "@l10n:keynote.column.skipped"
+                },
+                "title": {
+                  "label": "@l10n:keynote.column.title"
+                },
+                "body": {
+                  "label": "@l10n:keynote.column.body"
+                },
+                "layout": {
+                  "label": "@l10n:keynote.column.layout"
+                },
+                "layouts": {
+                  "label": "@l10n:keynote.column.layouts"
+                },
+                "theme": {
+                  "label": "@l10n:keynote.column.theme"
+                },
+                "images": {
+                  "label": "@l10n:keynote.column.images"
+                },
+                "tables": {
+                  "label": "@l10n:keynote.column.tables"
+                },
+                "charts": {
+                  "label": "@l10n:keynote.column.charts"
+                },
+                "width": {
+                  "label": "@l10n:keynote.column.width"
+                },
+                "height": {
+                  "label": "@l10n:keynote.column.height"
+                }
+              }
+            },
+            {
+              "type": "button",
+              "action": "inspectnotes",
+              "title": "@l10n:keynote.action.inspectnotes"
+            },
+            {
+              "type": "result",
+              "action": "inspectnotes",
+              "title": "@l10n:keynote.result.notes",
+              "fields": [
+                "slide",
+                "title",
+                "notes"
+              ],
+              "columns": {
+                "slide": {
+                  "label": "@l10n:keynote.column.slide"
+                },
+                "title": {
+                  "label": "@l10n:keynote.column.title"
+                },
+                "notes": {
+                  "label": "@l10n:keynote.column.notes"
+                }
+              }
+            },
+            {
+              "type": "button",
+              "action": "notes",
+              "title": "@l10n:keynote.action.notes"
+            },
+            {
+              "type": "result",
+              "action": "notes",
+              "title": "@l10n:keynote.result.saved",
+              "fields": [
+                "name",
+                "slides",
+                "state"
+              ],
+              "columns": {
+                "name": {
+                  "label": "@l10n:keynote.column.name"
+                },
+                "slides": {
+                  "label": "@l10n:keynote.column.slides"
+                },
+                "state": {
+                  "label": "@l10n:keynote.column.state"
+                }
+              }
+            },
+            {
+              "type": "button",
+              "action": "clearnotes",
+              "title": "@l10n:keynote.action.clearnotes"
+            },
+            {
+              "type": "result",
+              "action": "clearnotes",
+              "title": "@l10n:keynote.result.saved",
+              "fields": [
+                "name",
+                "slides",
+                "state"
+              ],
+              "columns": {
+                "name": {
+                  "label": "@l10n:keynote.column.name"
+                },
+                "slides": {
+                  "label": "@l10n:keynote.column.slides"
+                },
+                "state": {
+                  "label": "@l10n:keynote.column.state"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "sheet",
+          "title": "@l10n:keynote.sheet.image",
+          "children": [
+            {
+              "type": "binding",
+              "title": "@l10n:connector.applekeynote.name"
+            },
+            {
+              "type": "text",
+              "text": "@l10n:keynote.note.review"
+            },
+            {
+              "type": "number",
+              "id": "slide",
+              "title": "@l10n:keynote.field.slide",
+              "required": true,
+              "integer": true
+            },
+            {
+              "type": "input",
+              "id": "name",
+              "title": "@l10n:keynote.field.name",
+              "required": true
+            },
+            {
+              "type": "text",
+              "text": "@l10n:keynote.note.image"
+            },
+            {
+              "type": "number",
+              "id": "x",
+              "title": "@l10n:keynote.field.x",
+              "required": true,
+              "integer": true
+            },
+            {
+              "type": "number",
+              "id": "y",
+              "title": "@l10n:keynote.field.y",
+              "required": true,
+              "integer": true
+            },
+            {
+              "type": "number",
+              "id": "width",
+              "title": "@l10n:keynote.field.width",
+              "required": true,
+              "integer": true
+            },
+            {
+              "type": "number",
+              "id": "height",
+              "title": "@l10n:keynote.field.height",
+              "required": true,
+              "integer": true
+            },
+            {
+              "type": "button",
+              "action": "inspect",
+              "title": "@l10n:keynote.action.inspect"
+            },
+            {
+              "type": "result",
+              "action": "inspect",
+              "title": "@l10n:keynote.result.review",
+              "fields": [
+                "slide",
+                "slides",
+                "skipped",
+                "title",
+                "body",
+                "layout",
+                "layouts",
+                "theme",
+                "images",
+                "tables",
+                "charts",
+                "width",
+                "height"
+              ],
+              "columns": {
+                "slide": {
+                  "label": "@l10n:keynote.column.slide"
+                },
+                "slides": {
+                  "label": "@l10n:keynote.column.slides"
+                },
+                "skipped": {
+                  "label": "@l10n:keynote.column.skipped"
+                },
+                "title": {
+                  "label": "@l10n:keynote.column.title"
+                },
+                "body": {
+                  "label": "@l10n:keynote.column.body"
+                },
+                "layout": {
+                  "label": "@l10n:keynote.column.layout"
+                },
+                "layouts": {
+                  "label": "@l10n:keynote.column.layouts"
+                },
+                "theme": {
+                  "label": "@l10n:keynote.column.theme"
+                },
+                "images": {
+                  "label": "@l10n:keynote.column.images"
+                },
+                "tables": {
+                  "label": "@l10n:keynote.column.tables"
+                },
+                "charts": {
+                  "label": "@l10n:keynote.column.charts"
+                },
+                "width": {
+                  "label": "@l10n:keynote.column.width"
+                },
+                "height": {
+                  "label": "@l10n:keynote.column.height"
+                }
+              }
+            },
+            {
+              "type": "button",
+              "action": "image",
+              "title": "@l10n:keynote.action.image"
+            },
+            {
+              "type": "result",
+              "action": "image",
+              "title": "@l10n:keynote.result.saved",
+              "fields": [
+                "name",
+                "slides",
+                "state"
+              ],
+              "columns": {
+                "name": {
+                  "label": "@l10n:keynote.column.name"
+                },
+                "slides": {
+                  "label": "@l10n:keynote.column.slides"
+                },
+                "state": {
+                  "label": "@l10n:keynote.column.state"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "sheet",
+          "title": "@l10n:keynote.sheet.data",
+          "children": [
+            {
+              "type": "binding",
+              "title": "@l10n:connector.applekeynote.name"
+            },
+            {
+              "type": "text",
+              "text": "@l10n:keynote.note.review"
+            },
+            {
+              "type": "number",
+              "id": "slide",
+              "title": "@l10n:keynote.field.slide",
+              "required": true,
+              "integer": true
+            },
+            {
+              "type": "input",
+              "id": "name",
+              "title": "@l10n:keynote.field.name",
+              "required": true
+            },
+            {
+              "type": "text",
+              "text": "@l10n:keynote.note.data"
+            },
+            {
+              "type": "multiline",
+              "id": "rows",
+              "title": "@l10n:keynote.field.rows",
+              "required": true
+            },
+            {
+              "type": "picker",
+              "id": "kind",
+              "title": "@l10n:keynote.field.kind",
+              "required": true,
+              "options": [
+                "bar",
+                "line",
+                "pie"
+              ],
+              "optionLabels": [
+                "@l10n:keynote.option.bar",
+                "@l10n:keynote.option.line",
+                "@l10n:keynote.option.pie"
+              ]
+            },
+            {
+              "type": "button",
+              "action": "inspect",
+              "title": "@l10n:keynote.action.inspect"
+            },
+            {
+              "type": "result",
+              "action": "inspect",
+              "title": "@l10n:keynote.result.review",
+              "fields": [
+                "slide",
+                "slides",
+                "skipped",
+                "title",
+                "body",
+                "layout",
+                "layouts",
+                "theme",
+                "images",
+                "tables",
+                "charts",
+                "width",
+                "height"
+              ],
+              "columns": {
+                "slide": {
+                  "label": "@l10n:keynote.column.slide"
+                },
+                "slides": {
+                  "label": "@l10n:keynote.column.slides"
+                },
+                "skipped": {
+                  "label": "@l10n:keynote.column.skipped"
+                },
+                "title": {
+                  "label": "@l10n:keynote.column.title"
+                },
+                "body": {
+                  "label": "@l10n:keynote.column.body"
+                },
+                "layout": {
+                  "label": "@l10n:keynote.column.layout"
+                },
+                "layouts": {
+                  "label": "@l10n:keynote.column.layouts"
+                },
+                "theme": {
+                  "label": "@l10n:keynote.column.theme"
+                },
+                "images": {
+                  "label": "@l10n:keynote.column.images"
+                },
+                "tables": {
+                  "label": "@l10n:keynote.column.tables"
+                },
+                "charts": {
+                  "label": "@l10n:keynote.column.charts"
+                },
+                "width": {
+                  "label": "@l10n:keynote.column.width"
+                },
+                "height": {
+                  "label": "@l10n:keynote.column.height"
+                }
+              }
+            },
+            {
+              "type": "button",
+              "action": "table",
+              "title": "@l10n:keynote.action.table"
+            },
+            {
+              "type": "result",
+              "action": "table",
+              "title": "@l10n:keynote.result.saved",
+              "fields": [
+                "name",
+                "slides",
+                "state"
+              ],
+              "columns": {
+                "name": {
+                  "label": "@l10n:keynote.column.name"
+                },
+                "slides": {
+                  "label": "@l10n:keynote.column.slides"
+                },
+                "state": {
+                  "label": "@l10n:keynote.column.state"
+                }
+              }
+            },
+            {
+              "type": "button",
+              "action": "chart",
+              "title": "@l10n:keynote.action.chart"
+            },
+            {
+              "type": "result",
+              "action": "chart",
+              "title": "@l10n:keynote.result.saved",
+              "fields": [
+                "name",
+                "slides",
+                "state"
+              ],
+              "columns": {
+                "name": {
+                  "label": "@l10n:keynote.column.name"
+                },
+                "slides": {
+                  "label": "@l10n:keynote.column.slides"
+                },
+                "state": {
+                  "label": "@l10n:keynote.column.state"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "sheet",
+      "title": "@l10n:keynote.sheet.export",
+      "children": [
+        {
+          "type": "binding",
+          "title": "@l10n:connector.applekeynote.name"
+        },
+        {
+          "type": "text",
+          "text": "@l10n:keynote.note.export"
+        },
+        {
+          "type": "picker",
+          "id": "format",
+          "title": "@l10n:keynote.field.format",
+          "required": true,
+          "options": [
+            "pdf",
+            "pptx",
+            "images"
+          ],
+          "optionLabels": [
+            "@l10n:keynote.option.pdf",
+            "@l10n:keynote.option.pptx",
+            "@l10n:keynote.option.images"
+          ]
+        },
+        {
+          "type": "input",
+          "id": "exportName",
+          "title": "@l10n:keynote.field.exportName",
+          "required": true
+        },
+        {
+          "type": "number",
+          "id": "slide",
+          "title": "@l10n:keynote.field.slide",
+          "required": true,
+          "integer": true
+        },
+        {
+          "type": "button",
+          "action": "inspect",
+          "title": "@l10n:keynote.action.inspect"
+        },
+        {
+          "type": "result",
+          "action": "inspect",
+          "title": "@l10n:keynote.result.review",
+          "fields": [
+            "slide",
+            "slides",
+            "skipped",
+            "title",
+            "body",
+            "layout",
+            "layouts",
+            "theme",
+            "images",
+            "tables",
+            "charts",
+            "width",
+            "height"
+          ],
+          "columns": {
+            "slide": {
+              "label": "@l10n:keynote.column.slide"
+            },
+            "slides": {
+              "label": "@l10n:keynote.column.slides"
+            },
+            "skipped": {
+              "label": "@l10n:keynote.column.skipped"
+            },
+            "title": {
+              "label": "@l10n:keynote.column.title"
+            },
+            "body": {
+              "label": "@l10n:keynote.column.body"
+            },
+            "layout": {
+              "label": "@l10n:keynote.column.layout"
+            },
+            "layouts": {
+              "label": "@l10n:keynote.column.layouts"
+            },
+            "theme": {
+              "label": "@l10n:keynote.column.theme"
+            },
+            "images": {
+              "label": "@l10n:keynote.column.images"
+            },
+            "tables": {
+              "label": "@l10n:keynote.column.tables"
+            },
+            "charts": {
+              "label": "@l10n:keynote.column.charts"
+            },
+            "width": {
+              "label": "@l10n:keynote.column.width"
+            },
+            "height": {
+              "label": "@l10n:keynote.column.height"
+            }
+          }
+        },
+        {
+          "type": "button",
+          "action": "export",
+          "title": "@l10n:keynote.action.export"
+        },
+        {
+          "type": "result",
+          "action": "export",
+          "title": "@l10n:keynote.result.saved",
+          "fields": [
+            "name",
+            "slides",
+            "state"
+          ],
+          "columns": {
+            "name": {
+              "label": "@l10n:keynote.column.name"
+            },
+            "slides": {
+              "label": "@l10n:keynote.column.slides"
+            },
+            "state": {
+              "label": "@l10n:keynote.column.state"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "sheet",
+      "title": "@l10n:keynote.sheet.show",
+      "children": [
+        {
+          "type": "binding",
+          "title": "@l10n:connector.applekeynote.name"
+        },
+        {
+          "type": "text",
+          "text": "@l10n:keynote.note.show"
+        },
+        {
+          "type": "number",
+          "id": "slide",
+          "title": "@l10n:keynote.field.slide",
+          "required": true,
+          "integer": true
+        },
+        {
+          "type": "button",
+          "action": "inspect",
+          "title": "@l10n:keynote.action.inspect"
+        },
+        {
+          "type": "result",
+          "action": "inspect",
+          "title": "@l10n:keynote.result.review",
+          "fields": [
+            "slide",
+            "slides",
+            "skipped",
+            "title",
+            "body",
+            "layout",
+            "layouts",
+            "theme",
+            "images",
+            "tables",
+            "charts",
+            "width",
+            "height"
+          ],
+          "columns": {
+            "slide": {
+              "label": "@l10n:keynote.column.slide"
+            },
+            "slides": {
+              "label": "@l10n:keynote.column.slides"
+            },
+            "skipped": {
+              "label": "@l10n:keynote.column.skipped"
+            },
+            "title": {
+              "label": "@l10n:keynote.column.title"
+            },
+            "body": {
+              "label": "@l10n:keynote.column.body"
+            },
+            "layout": {
+              "label": "@l10n:keynote.column.layout"
+            },
+            "layouts": {
+              "label": "@l10n:keynote.column.layouts"
+            },
+            "theme": {
+              "label": "@l10n:keynote.column.theme"
+            },
+            "images": {
+              "label": "@l10n:keynote.column.images"
+            },
+            "tables": {
+              "label": "@l10n:keynote.column.tables"
+            },
+            "charts": {
+              "label": "@l10n:keynote.column.charts"
+            },
+            "width": {
+              "label": "@l10n:keynote.column.width"
+            },
+            "height": {
+              "label": "@l10n:keynote.column.height"
+            }
+          }
+        },
+        {
+          "type": "button",
+          "action": "present",
+          "title": "@l10n:keynote.action.present"
+        },
+        {
+          "type": "result",
+          "action": "present",
+          "title": "@l10n:keynote.result.show",
+          "fields": [
+            "status",
+            "slide"
+          ],
+          "columns": {
+            "status": {
+              "label": "@l10n:keynote.column.status"
+            },
+            "slide": {
+              "label": "@l10n:keynote.column.slide"
+            }
+          }
+        },
+        {
+          "type": "button",
+          "action": "previous",
+          "title": "@l10n:keynote.action.previous"
+        },
+        {
+          "type": "result",
+          "action": "previous",
+          "title": "@l10n:keynote.result.show",
+          "fields": [
+            "status",
+            "slide"
+          ],
+          "columns": {
+            "status": {
+              "label": "@l10n:keynote.column.status"
+            },
+            "slide": {
+              "label": "@l10n:keynote.column.slide"
+            }
+          }
+        },
+        {
+          "type": "button",
+          "action": "next",
+          "title": "@l10n:keynote.action.next"
+        },
+        {
+          "type": "result",
+          "action": "next",
+          "title": "@l10n:keynote.result.show",
+          "fields": [
+            "status",
+            "slide"
+          ],
+          "columns": {
+            "status": {
+              "label": "@l10n:keynote.column.status"
+            },
+            "slide": {
+              "label": "@l10n:keynote.column.slide"
+            }
+          }
+        },
+        {
+          "type": "button",
+          "action": "stop",
+          "title": "@l10n:keynote.action.stop"
+        },
+        {
+          "type": "result",
+          "action": "stop",
+          "title": "@l10n:keynote.result.show",
+          "fields": [
+            "status",
+            "slide"
+          ],
+          "columns": {
+            "status": {
+              "label": "@l10n:keynote.column.status"
+            },
+            "slide": {
+              "label": "@l10n:keynote.column.slide"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:keynote.note.state"
+    }
+  ]
+}

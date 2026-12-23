@@ -74,6 +74,14 @@
       "requires": [
         "connector:presentations"
       ]
+    },
+    {
+      "id": "keynote",
+      "name": "Keynote",
+      "entry": "views/keynote.json",
+      "requires": [
+        "connector:applekeynote"
+      ]
     }
   ]
 }
