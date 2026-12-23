@@ -1,0 +1,1232 @@
+[
+  {
+    "connector": "applekeynote",
+    "operation": "templates",
+    "caller": "view",
+    "input": {
+      "offset": 0
+    },
+    "output": {
+      "items": [
+        {
+          "id": "T",
+          "name": "Simple"
+        }
+      ],
+      "next": 20
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "inspect",
+    "caller": "view",
+    "input": {
+      "slide": 1
+    },
+    "output": {
+      "version": "revision-1",
+      "theme": "Simple",
+      "layouts": [
+        "Blank",
+        "Title"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "slides": 3,
+      "slide": 1,
+      "layout": "Title",
+      "skipped": false,
+      "title": "Sales",
+      "body": "季度回顾",
+      "images": 1,
+      "tables": 1,
+      "charts": 1
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "inspect",
+    "caller": "view",
+    "input": {
+      "slide": 1,
+      "includeNotes": true
+    },
+    "output": {
+      "version": "revision-1",
+      "theme": "Simple",
+      "layouts": [
+        "Blank",
+        "Title"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "slides": 3,
+      "slide": 1,
+      "layout": "Title",
+      "skipped": false,
+      "title": "Sales",
+      "body": "季度回顾",
+      "images": 1,
+      "tables": 1,
+      "charts": 1,
+      "notes": "Speak slowly"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "name": "Copy.key"
+    },
+    "output": {
+      "status": "verified",
+      "name": "Copy.key",
+      "state": "local",
+      "slides": 1
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "create",
+    "caller": "agent",
+    "input": {
+      "name": "Copy.key",
+      "theme": "T",
+      "layout": "Title",
+      "title": "销售",
+      "body": "Sales",
+      "notes": "Short intro"
+    },
+    "output": {
+      "status": "verified",
+      "name": "Copy.key",
+      "state": "local",
+      "slides": 1
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "open",
+    "caller": "view",
+    "input": {
+      "version": "revision-1"
+    },
+    "output": {
+      "status": "opened",
+      "slides": 3
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "savecopy",
+    "caller": "view",
+    "input": {
+      "version": "revision-1",
+      "name": "Copy.key"
+    },
+    "output": {
+      "status": "verified",
+      "name": "Copy.key",
+      "state": "pendingUpload",
+      "slides": 3
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "export",
+    "caller": "view",
+    "input": {
+      "version": "revision-1",
+      "name": "Visible.pdf",
+      "format": "pdf"
+    },
+    "output": {
+      "status": "verified",
+      "name": "Visible.pdf",
+      "state": "synced",
+      "slides": 2
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "export",
+    "caller": "view",
+    "input": {
+      "version": "revision-1",
+      "name": "Visible.pptx",
+      "format": "pptx"
+    },
+    "output": {
+      "status": "verified",
+      "name": "Visible.pptx",
+      "state": "synced",
+      "slides": 3
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "export",
+    "caller": "view",
+    "input": {
+      "version": "revision-1",
+      "name": "Visible.zip",
+      "format": "images"
+    },
+    "output": {
+      "status": "verified",
+      "name": "Visible.zip",
+      "state": "synced",
+      "slides": 2
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "addslide",
+    "caller": "view",
+    "input": {
+      "version": "revision-1",
+      "name": "Copy.key",
+      "layout": "Title",
+      "title": "New",
+      "body": "Next steps",
+      "notes": "Cue"
+    },
+    "output": {
+      "status": "verified",
+      "name": "Copy.key",
+      "state": "local",
+      "slides": 4
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "duplicate",
+    "caller": "view",
+    "input": {
+      "version": "revision-1",
+      "name": "Copy.key",
+      "slide": 1,
+      "after": 1
+    },
+    "output": {
+      "status": "verified",
+      "name": "Copy.key",
+      "state": "local",
+      "slides": 4
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "reorder",
+    "caller": "view",
+    "input": {
+      "version": "revision-1",
+      "name": "Copy.key",
+      "slide": 1,
+      "after": 3
+    },
+    "output": {
+      "status": "verified",
+      "name": "Copy.key",
+      "state": "local",
+      "slides": 3
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "layout",
+    "caller": "view",
+    "input": {
+      "version": "revision-1",
+      "name": "Copy.key",
+      "slide": 1,
+      "layout": "Blank"
+    },
+    "output": {
+      "status": "verified",
+      "name": "Copy.key",
+      "state": "local",
+      "slides": 3
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "text",
+    "caller": "view",
+    "input": {
+      "version": "revision-1",
+      "name": "Copy.key",
+      "slide": 1,
+      "part": "title",
+      "text": "Q2"
+    },
+    "output": {
+      "status": "verified",
+      "name": "Copy.key",
+      "state": "local",
+      "slides": 3
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "text",
+    "caller": "view",
+    "input": {
+      "version": "revision-1",
+      "name": "Copy.key",
+      "slide": 1,
+      "part": "body",
+      "text": "清单"
+    },
+    "output": {
+      "status": "verified",
+      "name": "Copy.key",
+      "state": "local",
+      "slides": 3
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "notes",
+    "caller": "view",
+    "input": {
+      "version": "revision-1",
+      "name": "Copy.key",
+      "slide": 1,
+      "text": ""
+    },
+    "output": {
+      "status": "verified",
+      "name": "Copy.key",
+      "state": "local",
+      "slides": 3
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "image",
+    "caller": "view",
+    "input": {
+      "version": "revision-1",
+      "name": "Copy.key",
+      "slide": 1,
+      "x": 0,
+      "y": 12,
+      "width": 128,
+      "height": 120
+    },
+    "output": {
+      "status": "verified",
+      "name": "Copy.key",
+      "state": "local",
+      "slides": 3
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "table",
+    "caller": "view",
+    "input": {
+      "version": "revision-1",
+      "name": "Copy.key",
+      "slide": 1,
+      "rows": "Month\tHours\nMay\t12"
+    },
+    "output": {
+      "status": "verified",
+      "name": "Copy.key",
+      "state": "local",
+      "slides": 3
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "chart",
+    "caller": "view",
+    "input": {
+      "version": "revision-1",
+      "name": "Copy.key",
+      "slide": 1,
+      "kind": "bar",
+      "rows": "Series\tQ1\tQ2\nNorth\t20\t30"
+    },
+    "output": {
+      "status": "verified",
+      "name": "Copy.key",
+      "state": "local",
+      "slides": 3
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "chart",
+    "caller": "view",
+    "input": {
+      "version": "revision-1",
+      "name": "Copy.key",
+      "slide": 1,
+      "kind": "pie",
+      "rows": "Series\tQ1\tQ2\nNorth\t20\t30"
+    },
+    "output": {
+      "status": "verified",
+      "name": "Copy.key",
+      "state": "local",
+      "slides": 3
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "chart",
+    "caller": "view",
+    "input": {
+      "version": "revision-1",
+      "name": "Copy.key",
+      "slide": 1,
+      "kind": "line",
+      "rows": "Series\tQ1\tQ2\nNorth\t20\t30"
+    },
+    "output": {
+      "status": "verified",
+      "name": "Copy.key",
+      "state": "local",
+      "slides": 3
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "present",
+    "caller": "view",
+    "input": {
+      "version": "revision-1",
+      "slide": 1
+    },
+    "output": {
+      "status": "playing",
+      "slide": 1
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "next",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "status": "playing",
+      "slide": 2
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "previous",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "status": "playing",
+      "slide": 1
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "stop",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "status": "stopped"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "templates",
+    "caller": "widget",
+    "input": {
+      "offset": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "templates",
+    "caller": "view",
+    "input": {
+      "offset": 0,
+      "device": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "inspect",
+    "caller": "widget",
+    "input": {
+      "slide": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "inspect",
+    "caller": "view",
+    "input": {
+      "slide": 1,
+      "device": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "create",
+    "caller": "widget",
+    "input": {
+      "name": "Copy.key"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "name": "Copy.key",
+      "device": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "open",
+    "caller": "widget",
+    "input": {
+      "version": "revision-1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "open",
+    "caller": "view",
+    "input": {
+      "version": "revision-1",
+      "device": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "open",
+    "caller": "agent",
+    "input": {
+      "version": "revision-1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "open",
+    "caller": "view",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "savecopy",
+    "caller": "widget",
+    "input": {
+      "version": "revision-1",
+      "name": "Copy.key"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "savecopy",
+    "caller": "view",
+    "input": {
+      "version": "revision-1",
+      "name": "Copy.key",
+      "device": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "savecopy",
+    "caller": "view",
+    "input": {
+      "name": "Copy.key"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "export",
+    "caller": "widget",
+    "input": {
+      "version": "revision-1",
+      "name": "Visible.pdf",
+      "format": "pdf"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "export",
+    "caller": "view",
+    "input": {
+      "version": "revision-1",
+      "name": "Visible.pdf",
+      "format": "pdf",
+      "device": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "export",
+    "caller": "view",
+    "input": {
+      "name": "Visible.pdf",
+      "format": "pdf"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "addslide",
+    "caller": "widget",
+    "input": {
+      "version": "revision-1",
+      "name": "Copy.key",
+      "layout": "Title",
+      "title": "New",
+      "body": "Next steps",
+      "notes": "Cue"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "addslide",
+    "caller": "view",
+    "input": {
+      "version": "revision-1",
+      "name": "Copy.key",
+      "layout": "Title",
+      "title": "New",
+      "body": "Next steps",
+      "notes": "Cue",
+      "device": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "addslide",
+    "caller": "view",
+    "input": {
+      "name": "Copy.key",
+      "layout": "Title",
+      "title": "New",
+      "body": "Next steps",
+      "notes": "Cue"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "duplicate",
+    "caller": "widget",
+    "input": {
+      "version": "revision-1",
+      "name": "Copy.key",
+      "slide": 1,
+      "after": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "duplicate",
+    "caller": "view",
+    "input": {
+      "version": "revision-1",
+      "name": "Copy.key",
+      "slide": 1,
+      "after": 1,
+      "device": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "duplicate",
+    "caller": "view",
+    "input": {
+      "name": "Copy.key",
+      "slide": 1,
+      "after": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "reorder",
+    "caller": "widget",
+    "input": {
+      "version": "revision-1",
+      "name": "Copy.key",
+      "slide": 1,
+      "after": 3
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "reorder",
+    "caller": "view",
+    "input": {
+      "version": "revision-1",
+      "name": "Copy.key",
+      "slide": 1,
+      "after": 3,
+      "device": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "reorder",
+    "caller": "view",
+    "input": {
+      "name": "Copy.key",
+      "slide": 1,
+      "after": 3
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "layout",
+    "caller": "widget",
+    "input": {
+      "version": "revision-1",
+      "name": "Copy.key",
+      "slide": 1,
+      "layout": "Blank"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "layout",
+    "caller": "view",
+    "input": {
+      "version": "revision-1",
+      "name": "Copy.key",
+      "slide": 1,
+      "layout": "Blank",
+      "device": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "layout",
+    "caller": "view",
+    "input": {
+      "name": "Copy.key",
+      "slide": 1,
+      "layout": "Blank"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "text",
+    "caller": "widget",
+    "input": {
+      "version": "revision-1",
+      "name": "Copy.key",
+      "slide": 1,
+      "part": "title",
+      "text": "Q2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "text",
+    "caller": "view",
+    "input": {
+      "version": "revision-1",
+      "name": "Copy.key",
+      "slide": 1,
+      "part": "title",
+      "text": "Q2",
+      "device": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "text",
+    "caller": "view",
+    "input": {
+      "name": "Copy.key",
+      "slide": 1,
+      "part": "title",
+      "text": "Q2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "image",
+    "caller": "widget",
+    "input": {
+      "version": "revision-1",
+      "name": "Copy.key",
+      "slide": 1,
+      "x": 0,
+      "y": 12,
+      "width": 128,
+      "height": 120
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "image",
+    "caller": "view",
+    "input": {
+      "version": "revision-1",
+      "name": "Copy.key",
+      "slide": 1,
+      "x": 0,
+      "y": 12,
+      "width": 128,
+      "height": 120,
+      "device": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "image",
+    "caller": "view",
+    "input": {
+      "name": "Copy.key",
+      "slide": 1,
+      "x": 0,
+      "y": 12,
+      "width": 128,
+      "height": 120
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "table",
+    "caller": "widget",
+    "input": {
+      "version": "revision-1",
+      "name": "Copy.key",
+      "slide": 1,
+      "rows": "Month\tHours\nMay\t12"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "table",
+    "caller": "view",
+    "input": {
+      "version": "revision-1",
+      "name": "Copy.key",
+      "slide": 1,
+      "rows": "Month\tHours\nMay\t12",
+      "device": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "table",
+    "caller": "view",
+    "input": {
+      "name": "Copy.key",
+      "slide": 1,
+      "rows": "Month\tHours\nMay\t12"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "chart",
+    "caller": "widget",
+    "input": {
+      "version": "revision-1",
+      "name": "Copy.key",
+      "slide": 1,
+      "kind": "bar",
+      "rows": "Series\tQ1\tQ2\nNorth\t20\t30"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "chart",
+    "caller": "view",
+    "input": {
+      "version": "revision-1",
+      "name": "Copy.key",
+      "slide": 1,
+      "kind": "bar",
+      "rows": "Series\tQ1\tQ2\nNorth\t20\t30",
+      "device": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "chart",
+    "caller": "view",
+    "input": {
+      "name": "Copy.key",
+      "slide": 1,
+      "kind": "bar",
+      "rows": "Series\tQ1\tQ2\nNorth\t20\t30"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "notes",
+    "caller": "widget",
+    "input": {
+      "version": "revision-1",
+      "name": "Copy.key",
+      "slide": 1,
+      "text": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "notes",
+    "caller": "view",
+    "input": {
+      "version": "revision-1",
+      "name": "Copy.key",
+      "slide": 1,
+      "text": "",
+      "device": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "notes",
+    "caller": "view",
+    "input": {
+      "name": "Copy.key",
+      "slide": 1,
+      "text": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "present",
+    "caller": "widget",
+    "input": {
+      "version": "revision-1",
+      "slide": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "present",
+    "caller": "view",
+    "input": {
+      "version": "revision-1",
+      "slide": 1,
+      "device": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "present",
+    "caller": "agent",
+    "input": {
+      "version": "revision-1",
+      "slide": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "present",
+    "caller": "view",
+    "input": {
+      "slide": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "next",
+    "caller": "widget",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "next",
+    "caller": "view",
+    "input": {
+      "device": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "next",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "previous",
+    "caller": "widget",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "previous",
+    "caller": "view",
+    "input": {
+      "device": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "previous",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "stop",
+    "caller": "widget",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "stop",
+    "caller": "view",
+    "input": {
+      "device": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "stop",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "templates",
+    "caller": "view",
+    "input": {
+      "offset": 4097
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "inspect",
+    "caller": "view",
+    "input": {
+      "slide": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "inspect",
+    "caller": "view",
+    "input": {
+      "includeNotes": "true"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "name": "Copy.key",
+      "script": "blocked"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "name": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "image",
+    "caller": "view",
+    "input": {
+      "version": "revision-1",
+      "name": "Copy.key",
+      "slide": 1,
+      "x": 0,
+      "y": 0,
+      "width": 100,
+      "height": 100,
+      "path": "x.png"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "image",
+    "caller": "view",
+    "input": {
+      "version": "revision-1",
+      "name": "Copy.key",
+      "slide": 1,
+      "x": -1,
+      "y": 0,
+      "width": 100,
+      "height": 100
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "text",
+    "caller": "view",
+    "input": {
+      "version": "revision-1",
+      "name": "Copy.key",
+      "slide": 1,
+      "part": "notes",
+      "text": "No"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "chart",
+    "caller": "view",
+    "input": {
+      "version": "revision-1",
+      "name": "Copy.key",
+      "slide": 1,
+      "kind": "map",
+      "rows": "one"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "duplicate",
+    "caller": "view",
+    "input": {
+      "version": "revision-1",
+      "name": "Copy.key",
+      "slide": 1,
+      "after": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "addslide",
+    "caller": "view",
+    "input": {
+      "version": "revision-1",
+      "name": "Copy.key",
+      "layout": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "export",
+    "caller": "view",
+    "input": {
+      "version": "revision-1",
+      "name": "Copy.key",
+      "format": "pdf",
+      "includeNotes": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "export",
+    "caller": "view",
+    "input": {
+      "version": "revision-1",
+      "name": "Copy.key",
+      "format": "video"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "applekeynote",
+    "operation": "next",
+    "caller": "view",
+    "input": {
+      "slide": 1
+    },
+    "expect": "deny"
+  }
+]

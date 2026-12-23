@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "id": "presentations",
   "name": "Presentations",
-  "version": "1.0.0",
-  "minAidesVersion": "0.8.0",
-  "description": "Create and review PowerPoint decks offline with template layouts, charts and optional speaker notes.",
+  "version": "1.1.0",
+  "minAidesVersion": "0.8.1",
+  "description": "Create and review PowerPoint decks offline, or choose Keynote on a Mac to edit copies, export slides and present.",
   "license": "MIT",
   "keywords": [
     "PPTX",
@@ -13,13 +13,23 @@
     "speaker notes",
     "演示文稿",
     "幻灯片",
-    "演讲备注"
+    "演讲备注",
+    "Keynote",
+    "Apple Keynote",
+    "讲演",
+    "放映",
+    "PDF"
   ],
   "connectors": [
     {
       "id": "presentations",
       "name": "Selected presentations",
       "entry": "connector/presentations.json"
+    },
+    {
+      "id": "applekeynote",
+      "name": "Keynote on a Mac",
+      "entry": "connector/applekeynote.json"
     }
   ],
   "skills": [
@@ -38,6 +48,21 @@
         "编辑演讲备注",
         "替换演示图片",
         "调整幻灯片顺序"
+      ]
+    },
+    {
+      "id": "keynote",
+      "name": "Create, edit and export Keynote copies",
+      "entry": "skills/keynote/SKILL.md",
+      "requires": [
+        "connector:applekeynote"
+      ],
+      "aliases": [
+        "Keynote themes",
+        "Keynote 演示文稿",
+        "Keynote 主题",
+        "编辑 Keynote 幻灯片",
+        "导出 Keynote 副本"
       ]
     }
   ],

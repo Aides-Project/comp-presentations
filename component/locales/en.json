@@ -1,6 +1,6 @@
 {
   "component.name": "Presentations",
-  "component.description": "Create and review PowerPoint decks offline with template layouts, charts and optional speaker notes.",
+  "component.description": "Create and review PowerPoint decks offline, or choose Keynote on a Mac to edit copies, export slides and present.",
   "connector.presentations.name": "Selected presentations",
   "skill.present.name": "Draft and review presentations",
   "ui.no_results": "No matching slides",
@@ -90,5 +90,7 @@
   "toggle.speaker": "Speaker notes and text export",
   "field.receipt": "Approval ID",
   "action.receipt": "Look up receipt",
-  "toggle.recover": "Verify an earlier save"
+  "toggle.recover": "Verify an earlier save",
+  "connector.applekeynote.name": "Keynote on a Mac",
+  "skill.keynote.name": "Create, edit and export Keynote copies"
 }

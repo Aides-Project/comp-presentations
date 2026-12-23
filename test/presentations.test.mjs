@@ -6,7 +6,7 @@ import connector from '../component/connector/presentations.json' with {type:'js
 const byID = Object.fromEntries(connector.operations.map(op => [op.id, op]))
 
 test('Operations stay within the local binding and interactive callers', () => {
-  assert.equal(manifest.minAidesVersion, '0.8.0')
+  assert.equal(manifest.minAidesVersion, '0.8.1')
   assert.deepEqual(manifest.skills[0].requires, ['connector:presentations'])
   assert.deepEqual(connector.resources, [{id:'source',type:'directory'}])
   for (const op of connector.operations) {

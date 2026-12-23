@@ -1,6 +1,6 @@
 {
   "component.name": "演示文稿",
-  "component.description": "离线制作与审阅 PowerPoint 演示文稿，可使用模板版式、图表并单独选择演讲备注。",
+  "component.description": "离线制作和审阅 PowerPoint 演示文稿，或选用 Mac 上的 Keynote 讲演来编辑副本、导出和放映幻灯片。",
   "connector.presentations.name": "已选演示文稿",
   "skill.present.name": "制作与审阅演示文稿",
   "ui.no_results": "没有匹配的幻灯片",
@@ -90,5 +90,7 @@
   "toggle.speaker": "演讲备注与文本导出",
   "field.receipt": "审批编号",
   "action.receipt": "查询回执",
-  "toggle.recover": "核对之前的保存"
+  "toggle.recover": "核对之前的保存",
+  "connector.applekeynote.name": "Mac 上的 Keynote 讲演",
+  "skill.keynote.name": "创建、编辑与导出 Keynote 讲演副本"
 }
