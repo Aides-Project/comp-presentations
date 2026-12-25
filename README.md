@@ -1,10 +1,89 @@
 # Presentations
 
-Presentations 1.1.0 requires Aides 0.8.1 or later with file, format and apple v1 support. Use the host Office helper to review an authorized PPTX offline. Enable the connector and Skill in one Area, grant listing and reading for the selected input, then try “Outline these slides and flag text that may overflow.” Notes have a separate operation. Leave it disabled unless you want the whole deck’s notes included.
+## Overview
 
-No network connection, account, script, scheduled task or private data store is required. Removing a binding stops access. Uninstalling leaves the selected files in place. Aides 0.8.0 users can keep version 1.0.0.
+Use Presentations to turn an outline into a PowerPoint deck, revise a template
+or review slides before a talk. Version 1.0.0 works offline on selected PPTX
+files. It shows the structure of each slide and flags possible layout problems.
+Check the final appearance in a presentation viewer.
 
-## Keynote on a Mac
+The development version (1.1.0) adds a separate Keynote workflow on a Mac.
+The signed 1.0.0 release includes only the PowerPoint workflow.
+
+## Features
+
+- Inspect slide order, master layouts, shape IDs and dimensions. Review warnings
+  about text overflow and picture fit before saving.
+- Create slides with text, PNG images, tables and charts. Rearrange slides and
+  edit selected shapes in a template.
+- Read speaker notes with separate permission and export reviewed text as UTF-8.
+- Work in English or Simplified Chinese in the native editor, or use the Skill
+  in Chat for multi-step edits.
+
+## Getting started
+
+1. Install Presentations from the signed official catalog in Aides and add it
+   to an Area.
+2. Connect **Selected presentations** to a folder containing a sample PPTX.
+   Allow file listing and outline reading. Leave speaker notes disabled for now.
+3. Enable **Draft and review presentations** in that Area. In a local Chat,
+   select the Skill and ask “Outline these slides and flag text that may overflow.”
+   Choose the deck if more than one matches.
+4. To inspect slide details, enable **Browse slides** and the **Presentations**
+   view on the same connection. Choose the deck and expand a slide.
+
+## Examples
+
+### Draft or revise a PowerPoint deck
+
+Supply material, then request a deck outline. For example, “Visits rose from
+12 in May to 34 in June. Draft two slides, including a column chart, and
+propose speaking cues.” Check the labels and values before saving. Use the
+local model and approve speaker-note access separately if needed.
+
+For templates, select an authorized file and choose a layout ID for each new
+slide. Give a PNG its own selection. When both inputs are needed and only one
+source can be bound, select a dedicated folder containing only those files. A
+folder grant covers its contents. Reordering takes every current slide ID
+exactly once. Keep slide IDs distinct from shape IDs. A template edit can use
+these two steps in the same `params.edits` with one selected PNG handle in
+`attachments`.
+
+~~~json
+[
+  {"op":"order","slides":[258,256,257]},
+  {"op":"image","slide":257,"shape":3,"attachment":0}
+]
+~~~
+
+Select a separate destination and review Save As. Only the host writes files
+after approval. Replacement needs independent update permission, an unchanged
+source and a new approval. On failure keep the original, reopen it and review
+again. If the result is uncertain, look up the receipt by approval ID before
+trying anything else. Only an `ok` status with the expected SHA-256 confirms a
+save.
+
+### Use the native PowerPoint editor
+
+Use the editor with **Selected presentations**. Its **Source or template** field
+is required for existing decks only. Open **Create or add slides** to start from
+a blank deck or outline without a source. To edit a template, select a PPTX,
+check the layout IDs, then append a slide or expand an existing row to inspect
+shapes. Shape details show IDs, dimensions in points, content and editability.
+Enter the shape ID on that row. The three-slide order editor accepts a combined
+picture replacement. Use local Chat for other lengths and multi-step edits. The
+native chart uses two labels and numeric values. The table uses a header and two
+text rows. Review the staged warnings before saving. Each action starts from the
+chosen original. Reopen a saved copy to build on it.
+
+To export a transcript open **Speaker notes and text export**, read the notes,
+copy the selected text in the desired order, enter a new .txt name, paste and
+review the text, stage it and approve Save As. Editing invalidates the previous
+preview. Native Chat can also prepare a full transcript for review. Existing
+notes remain inside the PPTX unless explicitly changed. No Widget reads slides
+or notes.
+
+### Try Keynote on a Mac in development (1.1.0)
 
 Select **Keynote on a Mac** separately from **Selected presentations**. Choose
 the actual Mac, authorize Automation on it and select only the actions you
@@ -72,7 +151,47 @@ Check the Mac for login, downloads, dialogs, fonts and Automation access.
 Never retry an uncertain request until you have checked Activity and the
 destination. Disconnecting and uninstalling do not delete your files.
 
+## Requirements
+
+- Presentations 1.0.0 requires Aides 0.8.0 or later with file and format v1
+  support and the host Office helper. Use a local model for the Chat examples.
+  The component requires no network connection, account, script, scheduled task
+  or private data store.
+- Use unencrypted PPTX files and non-interlaced 8-bit PNG images. The helper
+  limits work to 200 slides, 128 ordered edits, 15 attachments and 32 MiB of
+  total file input. It also limits the size of structural results.
+- Animated or grouped objects, complex edits, external links, macros and
+  embedded binary parts such as printer settings can block processing.
+- The helper preserves the original layout relationship and uses explicit text
+  boxes on new slides. The PowerPoint editor has no PDF export or pixel-accurate
+  rendering. Check fonts, chart data, image fit and overflow in a viewer.
+- The development version (1.1.0) requires Aides 0.8.1 or later with file,
+  format and Apple v1 support. Keynote actions require an available Mac with
+  Keynote and an interactive login.
+
+## Permissions
+
+**PowerPoint.** Grant access only to the input files and destination you
+intend to use. Listing reveals the folder contents. Previewing a staged change
+does not save it. Saving a new file and replacing an original require separate
+permissions and approval. Sharing any material with a cloud model requires
+separate authorization.
+
+Reading notes or editing them with `annotate` includes all speaker notes for
+that deck. Binding `annotate` also permits reading notes through the staged
+result. Leave both `speaker` and `annotate` disabled to exclude them. Existing
+notes travel with the PPTX even if hidden in review.
+
+**Keynote (in development).** Grant Automation on the selected Mac.
+Approve each operation individually, including reads, which can launch
+Keynote. Reading presenter notes is optional for each slide. Grant a writable
+folder for copies and exports. Opening a copy and controlling a slideshow
+are available only from the view.
+
+Removing a binding stops access. Uninstalling leaves your files in place.
+
 ## Development
+
 ~~~sh
 git clone https://github.com/Aides-Project/components.git .aides-tools
 git -C .aides-tools checkout --detach "$(awk -F@ '/uses: Aides-Project/{print $2}' .github/workflows/check.yml)"
@@ -89,31 +208,21 @@ node .aides-tools/cli/index.mts verify dist/*.zip dist/*.sha256
 
 Use Node 24.12+ and the pinned tools above in a clean checkout. Run the fixture cases with `node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts.json`. Keep both workflow references at the same verified commit. Use a disposable debug workspace to check the final archive and digest before requesting release approval. Production installation requires a compatible official signed catalog.
 
-## PowerPoint editing in Chat
-
-Supply material, then request a deck outline. For example, “Visits rose from 12 in May to 34 in June. Draft two slides, including a column chart, and propose speaking cues.” Approve access to speaker notes separately. Use the local model only. Reading notes or editing them with `annotate` includes all speaker notes for that deck. Binding `annotate` also permits reading notes through the staged result. Leave both `speaker` and `annotate` disabled to exclude them. Existing notes travel with the PPTX even if hidden in review.
-
-For templates, select an authorized file and choose a layout ID for each new slide. Give a PNG its own selection. When both inputs are needed and only one source can be bound, select a dedicated folder containing only those files. A folder grant covers its contents. Reordering takes every current slide ID exactly once. Keep slide IDs distinct from shape IDs. A template edit can use these two steps in the same `params.edits` with one selected PNG handle in `attachments`.
-
-~~~json
-[
-  {"op":"order","slides":[258,256,257]},
-  {"op":"image","slide":257,"shape":3,"attachment":0}
-]
-~~~
-
-Review the structural preview and warnings. The helper preserves the original layout relationship and uses explicit text boxes on new slides. Check missing fonts, chart data, image fit and overflow in a viewer. No PDF or pixel-accurate rendering. Animated or grouped objects, complex edits, external links, macros and embedded binary parts such as printer settings may block processing. Files must be unencrypted PPTX. Use non-interlaced 8-bit PNG. Limits include 200 slides, 128 ordered edits, 15 attachments, 32 MiB total file input and bounded structured results.
-
-Select a separate destination and review Save As. Only the host writes files after approval. Replacement needs independent update permission, an unchanged source and a new approval. On failure keep the original, reopen it and review again. For an uncertain result, check the approval ID before trying anything else. Only an ok status with the expected SHA-256 confirms a save.
-
 For an optional binary round trip use a disposable Python environment with python-pptx 1.0.2, lxml 6.2.1, Pillow 11.3.0 and openpyxl 3.1.5. Run `AIDES_OFFICE=/absolute/path/to/debug/AidesOffice python test/deck.py -v` locally. The synthetic template uses shared media and an internal link. The test also checks chart and workbook values with independent readers.
-
-## Native PowerPoint editor
-
-Enable the editor against the same connector. Its **Source or template** field is required for existing decks only. Open **Create or add slides** to start from a blank deck or outline without a source. To edit a template, select a PPTX, check the layout IDs, then append a slide or expand an existing row to inspect shapes. Shape details show IDs, dimensions in points, content and editability. Enter the shape ID on that row. The three-slide order editor accepts a combined picture replacement. Use local Chat for other lengths and multi-step edits. The native chart uses two labels and numeric values. The table uses a header and two text rows. Review the staged warnings before saving. Each action starts from the chosen original. Reopen a saved copy to build on it.
-
-To export a transcript open **Speaker notes and text export**, read the notes, copy the selected text in the desired order, enter a new .txt name, paste and review the text, stage it and approve Save As. Editing invalidates the previous preview. Native Chat can also prepare a full transcript for review. Existing notes remain inside the PPTX unless explicitly changed. No Widget reads slides or notes.
 
 Review both locales offline using a disposable AidesDesktop binary. Run `AidesDesktop --component-preview component/views/editor.json --fixture test/fixtures/preview.json --state normal --component-language zh-Hans`. Repeat for en and the empty, error and denied states. Add translations alongside locales/en.json. Missing keys use English.
 
 For Keynote, preview the empty, error, denied and normal states with `AidesDesktop --component-preview component/views/keynote.json --state normal --component-language en` and repeat with zh-Hans. The preview performs no Automation requests. Test live actions only in a disposable workspace on an authorized Mac with silent synthetic files. Use separate destinations and verify original digests, new copies, hidden slide and notes handling, image selection, revoked permissions and uncertain results.
+
+## Contributing
+
+Follow the [contribution guide](CONTRIBUTING.md) and the
+[development checklist](AGENTS.md). Include a synthetic regression case
+and describe any new permissions and compatibility requirements. Update
+the [changelog](CHANGELOG.md) when behavior changes. Official GitHub Releases
+are for reference and subscriptions. Aides installs official components only
+through its signed catalog.
+
+## License
+
+[MIT](LICENSE). Keep the copyright and permission notice in copies.

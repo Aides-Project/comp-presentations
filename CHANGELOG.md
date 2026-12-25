@@ -1,16 +1,25 @@
 # Changelog
 
-## 1.1.0
+## Unreleased
 
-- Add a separately authorized Keynote view and Skill for Aides 0.8.1. Keep
-  PowerPoint editing offline with the existing connector.
-- Choose a theme, check a slide with optional notes and save changes to a
-  new .key file. Edit layout, order, text, images, tables and charts.
-- Export visible slides to PDF, PowerPoint or PNG files in a ZIP. Require
-  separate approval for foreground opening and each slideshow control.
+### Added
+
+- The planned 1.1.0 update adds a separately authorized Keynote view and
+  Skill. PowerPoint editing stays offline on its existing connection.
+- Choose a theme, inspect a slide with optional presenter notes and save
+  changes to a new .key file. Edit layouts, order, text, images, tables and
+  charts.
+- Export visible slides to PDF, PowerPoint or a ZIP of PNG files. Opening a
+  temporary copy and each slideshow control require separate approval.
 
 ## 1.0.0
 
-- Inspect PPTX slides, layouts and individual shape IDs offline. Request speaker notes separately.
-- Stage original or template decks with ordered changes, notes, PNG, tables and chart data. Save by host approval and verify receipts.
-- Add an English and Simplified Chinese structural editor, per-slide preview, staged warnings and reviewed UTF-8 notes export.
+### Added
+
+- Inspect PPTX slides, layouts and individual shape IDs offline. Request
+  speaker notes separately.
+- Create a deck from scratch or stage ordered changes to a template with
+  speaker notes, PNG images, tables and charts. Approve the save in Aides
+  and check the receipt.
+- Review individual slides and warnings in English or Simplified Chinese
+  in the structural editor. Export reviewed notes as UTF-8 text.
