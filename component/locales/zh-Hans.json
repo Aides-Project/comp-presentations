@@ -221,5 +221,7 @@
   "ui.state.conflict": "存在冲突",
   "ui.state.error": "发生错误",
   "ui.state.unknown": "状态未知",
+  "op.outline": "PowerPoint 大纲",
+  "op.inspect": "Keynote 幻灯片检查",
   "field.id": "幻灯片 ID"
 }

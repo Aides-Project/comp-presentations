@@ -44,10 +44,11 @@ test('Keynote shows the requested slide, including skipped slides, even with sep
 
 test('Source and empty labels follow the correct binding in both languages',()=>{
   for(const [id,page] of [['editor',editor],['keynote',keynote]]) {
-    const {connector}=page.chat[0]
+    const {connector,operation}=page.chat[0]
     assert.deepEqual(manifest.views.find(v=>v.id===id).requires,['connector:'+connector])
     for(const locale of [en,zh]){
       assert.ok(locale['connector.'+connector+'.name']?.trim())
+      assert.ok(locale['op.'+operation]?.trim())
       assert.ok(locale[page.emptyState.slice('@l10n:'.length)]?.trim())
       for(const key of ['field.id','field.title','keynote.column.slide','keynote.column.title','keynote.column.skipped'])
         assert.ok(locale[key]?.trim(),key)

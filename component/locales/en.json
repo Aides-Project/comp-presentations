@@ -221,5 +221,7 @@
   "ui.state.conflict": "Conflict",
   "ui.state.error": "Error",
   "ui.state.unknown": "Unknown",
+  "op.outline": "PowerPoint outline",
+  "op.inspect": "Keynote slide inspection",
   "field.id": "Slide ID"
 }
