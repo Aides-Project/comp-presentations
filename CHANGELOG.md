@@ -1,10 +1,14 @@
 # Changelog
 
-## Unreleased
+## 1.2.0
 
 ### Added
 
-- The planned 1.1.0 update adds a separately authorized Keynote view and
+- Review approved PowerPoint outlines in slide order and see the number,
+  title and skipped status of a selected Keynote slide in Chat. Cards
+  exclude notes and never start a slideshow. The development version
+  1.2.0 requires Aides 0.8.3 or later.
+- Use a separately authorized Keynote view and
   Skill. PowerPoint editing stays offline on its existing connection.
 - Choose a theme, inspect a slide with optional presenter notes and save
   changes to a new .key file. Edit layouts, order, text, images, tables and

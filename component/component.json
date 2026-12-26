@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "presentations",
   "name": "Presentations",
-  "version": "1.1.0",
-  "minAidesVersion": "0.8.1",
+  "version": "1.2.0",
+  "minAidesVersion": "0.8.3",
   "description": "Create and review PowerPoint decks offline, or choose Keynote on a Mac to edit copies, export slides and present.",
   "license": "MIT",
   "keywords": [

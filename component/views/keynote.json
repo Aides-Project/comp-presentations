@@ -1,6 +1,19 @@
 {
   "presentationVersion": 4,
   "title": "@l10n:view.keynote.name",
+  "chat": [
+    {
+      "mode": "summary",
+      "connector": "applekeynote",
+      "operation": "inspect",
+      "layout": "table",
+      "fields": [
+        "slide",
+        "title",
+        "skipped"
+      ]
+    }
+  ],
   "accessibility": "@l10n:keynote.access",
   "emptyState": "@l10n:keynote.empty",
   "errorState": "@l10n:keynote.error",

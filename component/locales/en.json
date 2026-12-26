@@ -8,7 +8,7 @@
   "ui.copy": "Copy",
   "view.editor.name": "Presentations",
   "editor.access": "PowerPoint outline, speaker notes and slide editor",
-  "editor.empty": "Create a deck or select a PPTX on the host.",
+  "editor.empty": "No slides to show. Select a PPTX or create a deck in the editor.",
   "editor.error": "Check host access, file contents and permissions. Reopen a changed file. Check the receipt before retrying a save.",
   "source.files": "Selected files",
   "source.deck": "Slide outline",
@@ -205,7 +205,7 @@
   "keynote.sheet.show": "Slideshow controls",
   "keynote.note.state": "Only “Synced” confirms sync. If the result is unclear, check Activity and the destination before retrying. Check downloads, fonts, dialogs and Automation permission on the chosen Mac.",
   "keynote.access": "Keynote presentation editor and slideshow controls",
-  "keynote.empty": "Select a Mac and a presentation or create a new one.",
+  "keynote.empty": "No slide to show. Check the selected presentation on the authorized Mac.",
   "keynote.error": "Check Keynote, Automation permission and access to the selected files. Select a changed source again.",
   "ui.status.verified": "Verified",
   "ui.status.opened": "Opened",
@@ -220,5 +220,6 @@
   "ui.state.synced": "Synced",
   "ui.state.conflict": "Conflict",
   "ui.state.error": "Error",
-  "ui.state.unknown": "Unknown"
+  "ui.state.unknown": "Unknown",
+  "field.id": "Slide ID"
 }

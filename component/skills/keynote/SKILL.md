@@ -30,6 +30,12 @@ presenter notes. Check skipped, layout, theme, size and counts. Check each
 affected slide for order changes. Stop on a changed version. Ask when a
 slide, destination, displayed audience or title is ambiguous.
 
+For a Chat card, use only this turn's approved inspect result. Show the
+slide number, title and skipped flag. Keep body text, notes and version
+out of the card even when notes were separately approved. Never inspect
+again, open a file or start playback on expansion. Stop on expiry or
+revocation. Return to the same authorized Keynote view for controls.
+
 ## Change one copy at a time
 
 Show the user what will change and where. Every native copy preserves

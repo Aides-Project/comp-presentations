@@ -1,6 +1,18 @@
 {
   "presentationVersion": 4,
   "title": "@l10n:view.editor.name",
+  "chat": [
+    {
+      "mode": "summary",
+      "connector": "presentations",
+      "operation": "outline",
+      "layout": "list",
+      "fields": [
+        "result.slides.id",
+        "result.slides.title"
+      ]
+    }
+  ],
   "accessibility": "@l10n:editor.access",
   "emptyState": "@l10n:editor.empty",
   "errorState": "@l10n:editor.error",

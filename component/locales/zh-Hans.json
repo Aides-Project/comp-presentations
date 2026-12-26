@@ -8,7 +8,7 @@
   "ui.copy": "复制",
   "view.editor.name": "演示文稿",
   "editor.access": "PowerPoint 大纲、演讲备注和幻灯片编辑器",
-  "editor.empty": "请新建演示文稿，或在主机选择 PPTX。",
+  "editor.empty": "没有可显示的幻灯片。请在编辑器中选择 PPTX 或新建演示文稿。",
   "editor.error": "请检查主机连接、文件内容与权限。原件变动时请重新打开，保存结果不明时先查回执。",
   "source.files": "已选文件",
   "source.deck": "幻灯片大纲",
@@ -205,7 +205,7 @@
   "keynote.sheet.show": "放映控制",
   "keynote.note.state": "只有“已同步”表示系统确认已同步。结果不明时先核对活动记录和目标文件。请在所选 Mac 检查文件下载、字体、弹窗及自动化权限。",
   "keynote.access": "Keynote 讲演编辑与放映控制",
-  "keynote.empty": "请选择 Mac 和演示文稿，或新建演示文稿。",
+  "keynote.empty": "没有可显示的幻灯片。请在已授权的 Mac 上检查所选演示文稿。",
   "keynote.error": "请检查 Keynote、自动化权限和所选文件的访问权限。来源变动后请重新选择。",
   "ui.status.verified": "已核验",
   "ui.status.opened": "已打开",
@@ -220,5 +220,6 @@
   "ui.state.synced": "已同步",
   "ui.state.conflict": "存在冲突",
   "ui.state.error": "发生错误",
-  "ui.state.unknown": "状态未知"
+  "ui.state.unknown": "状态未知",
+  "field.id": "幻灯片 ID"
 }

@@ -7,7 +7,8 @@ or review slides before a talk. Version 1.0.0 works offline on selected PPTX
 files. It shows the structure of each slide and flags possible layout problems.
 Check the final appearance in a presentation viewer.
 
-The development version (1.1.0) adds a separate Keynote workflow on a Mac.
+The development version (1.2.0) includes a separate Keynote workflow on a
+Mac and read-only slide summaries in Chat.
 The signed 1.0.0 release includes only the PowerPoint workflow.
 
 ## Features
@@ -83,7 +84,26 @@ preview. Native Chat can also prepare a full transcript for review. Existing
 notes remain inside the PPTX unless explicitly changed. No Widget reads slides
 or notes.
 
-### Try Keynote on a Mac in development (1.1.0)
+### Review slide titles in Chat (development)
+
+Ask “Show this deck’s slide titles in order.” The PowerPoint card keeps the
+order of the approved outline. Slide IDs stay with the slides when you
+reorder them. For example, ID 258 can appear before ID 256. Choose **Original
+order** after sorting to see the deck order again. A partial card may omit
+slides or shorten titles.
+
+For Keynote, ask “Check slide 2 without notes.” Inspecting a slide on the
+selected Mac needs approval and can launch Keynote. The card shows its
+one-based slide number, title and whether it is skipped during playback.
+Skipped slides still count toward the number.
+
+Both cards use an existing result. Expanding a card never inspects a file
+again or starts a slideshow. Notes require separate permission and stay
+out of both cards. Open the matching authorized view to work on the deck.
+If the result expires or access changes, select the source again and
+request a fresh review. Never rely on a past card to authorize edits.
+
+### Try Keynote on a Mac in development
 
 Select **Keynote on a Mac** separately from **Selected presentations**. Choose
 the actual Mac, authorize Automation on it and select only the actions you
@@ -165,8 +185,8 @@ destination. Disconnecting and uninstalling do not delete your files.
 - The helper preserves the original layout relationship and uses explicit text
   boxes on new slides. The PowerPoint editor has no PDF export or pixel-accurate
   rendering. Check fonts, chart data, image fit and overflow in a viewer.
-- The development version (1.1.0) requires Aides 0.8.1 or later with file,
-  format and Apple v1 support. Keynote actions require an available Mac with
+- The development version (1.2.0) requires Aides 0.8.3 or later with file,
+  format, Apple v1 and chatSummary v1 support. Keynote actions require a Mac with
   Keynote and an interactive login.
 
 ## Permissions
@@ -206,7 +226,17 @@ node .aides-tools/cli/index.mts package
 node .aides-tools/cli/index.mts verify dist/*.zip dist/*.sha256
 ~~~
 
-Use Node 24.12+ and the pinned tools above in a clean checkout. Run the fixture cases with `node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts.json`. Keep both workflow references at the same verified commit. Use a disposable debug workspace to check the final archive and digest before requesting release approval. Production installation requires a compatible official signed catalog.
+Use Node 24.12+ in a clean checkout. The current public workflow pin predates
+chat summaries. For the development tree, use a reviewed local checkout of
+the shared tools with chatSummary v1 support for the commands above. Update
+the workflow pins together after those tools are public, before release.
+
+In a disposable workspace, check both Chat examples with synthetic slides
+in English and Simplified Chinese. Expand each card and check Activity for
+duplicate requests. Verify a denied inspection yields no slide data and
+revoking the binding hides previous results. Use only silent test decks.
+
+Run the fixture cases with `node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts.json`. Keep both workflow references at the same verified commit. Use a disposable debug workspace to check the final archive and digest before requesting release approval. Production installation requires a compatible official signed catalog.
 
 For an optional binary round trip use a disposable Python environment with python-pptx 1.0.2, lxml 6.2.1, Pillow 11.3.0 and openpyxl 3.1.5. Run `AIDES_OFFICE=/absolute/path/to/debug/AidesOffice python test/deck.py -v` locally. The synthetic template uses shared media and an internal link. The test also checks chart and workbook values with independent readers.
 

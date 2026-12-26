@@ -1,0 +1,51 @@
+[
+  {
+    "connector":"presentations","operation":"outline","caller":"agent","expect":"accept",
+    "input":{"handle":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","params":{}},
+    "output":{"result":{"width":960,"height":540,"layouts":[{"id":100,"name":"Blank"}],"warnings":[],"slides":[
+      {"id":258,"layout":100,"title":"Plan","hasNotes":true,"notes":"","shapes":[]},
+      {"id":256,"layout":100,"title":"预算","hasNotes":false,"notes":"","shapes":[]},
+      {"id":257,"layout":100,"title":"Plan","hasNotes":false,"notes":"","shapes":[]}
+    ]}}
+  },
+  {
+    "connector":"presentations","operation":"outline","caller":"agent","expect":"accept",
+    "input":{"handle":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","params":{}},
+    "output":{"result":{"width":960,"height":540,"layouts":[],"warnings":[],"slides":[]}}
+  },
+  {
+    "connector":"applekeynote","operation":"inspect","caller":"agent","expect":"accept",
+    "input":{"slide":2,"includeNotes":true},
+    "output":{"version":"revision-1","theme":"Simple","layouts":["Title"],"width":1920,"height":1080,
+      "slides":3,"slide":2,"layout":"Title","skipped":true,"title":"预算","body":"Body outside card",
+      "notes":"Authorized separately","images":0,"tables":0,"charts":0}
+  },
+  {
+    "connector":"applekeynote","operation":"inspect","caller":"agent","expect":"accept",
+    "input":{"slide":3},
+    "output":{"version":"revision-1","theme":"Simple","layouts":["Blank"],"width":1920,"height":1080,
+      "slides":3,"slide":3,"layout":"Blank","skipped":false,"title":"","body":"","images":0,"tables":0,"charts":0}
+  },
+  {
+    "connector":"presentations","operation":"outline","caller":"agent","expect":"deny",
+    "input":{"handle":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","params":{}},
+    "output":{"result":{"width":960,"height":540,"layouts":[],"warnings":[],"slides":[
+      {"id":258,"layout":100,"title":"Plan","hasNotes":true,"notes":"Not authorized","shapes":[]}
+    ]}}
+  },
+  {
+    "connector":"presentations","operation":"outline","caller":"agent","expect":"deny",
+    "input":{"handle":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","params":{}},
+    "output":{"result":{"width":960,"height":540,"layouts":[],"warnings":[],"slides":[
+      {"id":258,"layout":100,"title":"Plan","hasNotes":true,"notes":"","shapes":[],"link":"untrusted"}
+    ]}}
+  },
+  {
+    "connector":"applekeynote","operation":"inspect","caller":"agent","expect":"deny",
+    "input":{"slide":2,"play":true}
+  },
+  {
+    "connector":"applekeynote","operation":"present","caller":"agent","expect":"deny",
+    "input":{"slide":2,"version":"revision-1"}
+  }
+]

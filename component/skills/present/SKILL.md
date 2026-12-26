@@ -12,6 +12,12 @@ Use the selected handle with outline and params {}. Do not use speaker unless th
 user explicitly asks to include the deck's speaker notes and has granted that operation.
 Only then pass params {"includeNotes":true}. hasNotes denotes a part, not its content.
 
+For a Chat card, use only the approved outline result for this turn. Show
+the slide IDs and titles in deck order. IDs are not page numbers. Do not
+include notes, shapes or file handles in the card. If the result is partial,
+say so. Never request another read on expansion or restore a revoked or
+expired result. Return to the same authorized editor for changes.
+
 Describe the outline in slide order. Cite slide ID, title, shape ID and the relevant
 text. Never infer IDs from position. For repeated titles ask which slide or shape
 the user means. Identify the master layout by layout ID. Only editable text or
