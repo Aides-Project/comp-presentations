@@ -12,7 +12,7 @@
       "editable": true,
       "count": 2,
       "more": false,
-      "items": [
+      "slides": [
         {
           "position": 1,
           "title": "Plan",
@@ -42,7 +42,7 @@
       "editable": false,
       "count": 0,
       "more": false,
-      "items": []
+      "slides": []
     },
     "expect": "accept"
   },
@@ -58,7 +58,7 @@
       "slide": "p",
       "position": 1,
       "more": false,
-      "items": [
+      "objects": [
         {
           "shape": "title_1",
           "text": "预算",
@@ -292,7 +292,7 @@
       "editable": true,
       "count": 2,
       "more": false,
-      "items": [
+      "slides": [
         {
           "position": 1,
           "title": "Plan",
@@ -322,7 +322,7 @@
       "editable": false,
       "count": 0,
       "more": false,
-      "items": []
+      "slides": []
     },
     "expect": "accept"
   },
@@ -338,7 +338,7 @@
       "slide": "p",
       "position": 1,
       "more": false,
-      "items": [
+      "objects": [
         {
           "shape": "title_1",
           "text": "预算",

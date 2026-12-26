@@ -68,7 +68,7 @@
           "more": {
             "type": "boolean"
           },
-          "items": {
+          "slides": {
             "type": "array",
             "items": {
               "type": "object",
@@ -109,7 +109,7 @@
           "count",
           "editable",
           "more",
-          "items"
+          "slides"
         ],
         "additionalProperties": false
       },
@@ -177,7 +177,7 @@
           "more": {
             "type": "boolean"
           },
-          "items": {
+          "objects": {
             "type": "array",
             "items": {
               "type": "object",
@@ -216,7 +216,7 @@
           "slide",
           "position",
           "more",
-          "items"
+          "objects"
         ],
         "additionalProperties": false
       },

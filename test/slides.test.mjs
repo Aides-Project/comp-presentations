@@ -33,3 +33,37 @@ test('Only explicit scoped operations and approved file export',()=>{
     }
   }
 })
+
+import page from '../component/views/slides.json' with {type:'json'}
+import save from '../component/views/slidesexport.json' with {type:'json'}
+import editor from '../component/views/editor.json' with {type:'json'}
+import keynote from '../component/views/keynote.json' with {type:'json'}
+import en from '../component/locales/en.json' with {type:'json'}
+import zh from '../component/locales/zh-Hans.json' with {type:'json'}
+
+test('Manual navigation and output selection do not trigger a remote read',()=>{
+  for(const old of [editor,keynote])assert.ok(old.layout.some(x=>x.type==='navigation'&&x.target==='slides'))
+  assert.deepEqual(page.dataSources,[])
+  assert.deepEqual(save.dataSources.map(x=>x.operation),['list'])
+  assert.deepEqual(save.actions.map(x=>x.operation),['export'])
+  assert.equal(save.actions[0].input.directory,'$data.list.directory')
+  for(const view of [page,save]) {
+    for(const [,key] of JSON.stringify(view).matchAll(/@l10n:([^"]+)/g))assert.ok(en[key]&&zh[key],key)
+    assert.ok(view.layout.some(x=>x.type==='binding'))
+    assert.equal(view.chat,undefined)
+  }
+})
+test('Each editing sheet commits the exact preview and shows a verified receipt',()=>{
+  for(const kind of ['add','move','text','fill']){
+    const preview=page.actions.find(x=>x.id==='review'+kind)
+    const commit=page.actions.find(x=>x.id==='apply'+kind)
+    assert.equal(preview.operation,'preview')
+    assert.equal(commit.operation,'commit')
+    assert.deepEqual(commit.input,{...preview.input,review:'$result.review'})
+    const inside=page.layout.find(x=>x.children?.some(y=>y.action===preview.id)).children
+    assert.ok(inside.some(x=>x.type==='binding'))
+    assert.ok(inside.some(x=>x.type==='result'&&x.action===preview.id&&['id','slide','before','after'].every(k=>x.fields.includes(k))))
+    assert.ok(inside.some(x=>x.type==='result'&&x.action===commit.id&&x.fields.includes('status')))
+    assert.ok(!inside.some(x=>x.fields?.includes('review')))
+  }
+})

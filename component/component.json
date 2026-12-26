@@ -108,6 +108,22 @@
       "requires": [
         "connector:applekeynote"
       ]
+    },
+    {
+      "id": "slides",
+      "name": "Google Slides",
+      "entry": "views/slides.json",
+      "requires": [
+        "connector:googleslides"
+      ]
+    },
+    {
+      "id": "slidesexport",
+      "name": "Google Slides export",
+      "entry": "views/slidesexport.json",
+      "requires": [
+        "connector:googleslides"
+      ]
     }
   ]
 }
