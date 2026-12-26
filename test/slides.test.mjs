@@ -19,6 +19,7 @@ test('Only explicit scoped operations and approved file export',()=>{
     assert.deepEqual(definition.connections,[{id:profile,origin}])
     for (const op of definition.operations) {
       assert.ok(cases.some(c=>c.connector===profile&&c.operation===op.id&&c.expect==='accept'&&c.output))
+      assert.ok(cases.some(c=>c.connector===profile&&c.operation===op.id&&c.expect==='deny'),profile+'.'+op.id)
       assert.deepEqual(op.availability,[caller])
       assert.deepEqual(op.resources,op.id==='create'?undefined:['service'])
       assert.equal(op.execution.version,1)
