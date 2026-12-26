@@ -226,10 +226,7 @@ node .aides-tools/cli/index.mts package
 node .aides-tools/cli/index.mts verify dist/*.zip dist/*.sha256
 ~~~
 
-Use Node 24.12+ in a clean checkout. The current public workflow pin predates
-chat summaries. For the development tree, use a reviewed local checkout of
-the shared tools with chatSummary v1 support for the commands above. Update
-the workflow pins together after those tools are public, before release.
+Use Node.js 24.12 or later and the [pinned component tools](.github/workflows/check.yml) with `chatSummary` v1 support. Use that revision for the commands above.
 
 In a disposable workspace, check both Chat examples with synthetic slides
 in English and Simplified Chinese. Expand each card and check Activity for
