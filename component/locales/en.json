@@ -1,6 +1,6 @@
 {
   "component.name": "Presentations",
-  "component.description": "Create and review PowerPoint decks offline, or choose Keynote on a Mac to edit copies, export slides and present.",
+  "component.description": "Review PowerPoint files offline, work with Keynote on a Mac or edit a selected Google Slides presentation.",
   "connector.presentations.name": "Selected presentations",
   "skill.present.name": "Draft and review presentations",
   "ui.no_results": "No results",
@@ -223,5 +223,18 @@
   "ui.state.unknown": "Unknown",
   "op.outline": "PowerPoint outline",
   "op.inspect": "Keynote slide inspection",
-  "field.id": "Slide ID"
+  "field.id": "Slide ID",
+  "connector.googleslides.name": "Google Slides · manual",
+  "connector.googleslidesagent.name": "Google Slides · local Chat",
+  "skill.googleslides.name": "Review and revise selected Google Slides",
+  "connector.googleslidesagent.resourceHint": "Choose one editable or viewable Google Slides file with the Google Picker for this connection.",
+  "connector.googleslides.resourceHint": "Choose one editable or viewable Google Slides file with the Google Picker for this connection.",
+  "slides.op.outline": "Read slide order",
+  "slides.op.page": "Inspect slide objects",
+  "slides.op.thumbnail": "Preview this slide",
+  "slides.op.preview": "Review one change",
+  "slides.op.commit": "Apply to original",
+  "slides.op.open": "Open original in Google Slides",
+  "slides.op.create": "Create blank presentation",
+  "slides.op.export": "Save a new PowerPoint copy"
 }

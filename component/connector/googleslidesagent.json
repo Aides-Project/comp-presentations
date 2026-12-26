@@ -1,0 +1,555 @@
+{
+  "connections": [
+    {
+      "id": "googleslidesagent",
+      "origin": "https://slidesmcp.googleapis.com"
+    }
+  ],
+  "resources": [
+    {
+      "id": "service",
+      "type": "resource"
+    }
+  ],
+  "operations": [
+    {
+      "id": "outline",
+      "name": "Read slide order",
+      "aliases": [
+        "读取幻灯片顺序"
+      ],
+      "description": "Show up to ten slide IDs and titles, without notes. Start with batch 1.",
+      "connection": "googleslidesagent",
+      "resources": [
+        "service"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "agent"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "batch": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "batch"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "editable": {
+            "type": "boolean"
+          },
+          "more": {
+            "type": "boolean"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "slide": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "position": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 256
+                },
+                "partial": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "slide",
+                "position",
+                "title",
+                "partial"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 10
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "count",
+          "editable",
+          "more",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "googleslidesagent"
+        }
+      }
+    },
+    {
+      "id": "page",
+      "name": "Inspect slide objects",
+      "aliases": [
+        "查看页内对象"
+      ],
+      "description": "Read a batch of up to ten top-level elements by stable slide ID. No speaker notes.",
+      "connection": "googleslidesagent",
+      "resources": [
+        "service"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "agent"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "slide": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "batch": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "slide",
+          "batch"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "slide": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "position": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "more": {
+            "type": "boolean"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "shape": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 1024
+                },
+                "partial": {
+                  "type": "boolean"
+                },
+                "kind": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                }
+              },
+              "required": [
+                "shape",
+                "text",
+                "partial",
+                "kind"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 10
+          }
+        },
+        "required": [
+          "slide",
+          "position",
+          "more",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "googleslidesagent"
+        }
+      }
+    },
+    {
+      "id": "thumbnail",
+      "name": "Read thumbnail dimensions",
+      "aliases": [
+        "查看缩略图尺寸"
+      ],
+      "description": "Return only the dimensions for a fresh small thumbnail. No pixels or links.",
+      "connection": "googleslidesagent",
+      "resources": [
+        "service"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "agent"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "slide": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "slide"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "slide": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          }
+        },
+        "required": [
+          "slide",
+          "width",
+          "height"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "googleslidesagent"
+        }
+      }
+    },
+    {
+      "id": "preview",
+      "name": "Review one change",
+      "aliases": [
+        "预览单项修改"
+      ],
+      "description": "Review an insertion, move, replacement text or shape fill on the selected original. Use empty strings for unused fields.",
+      "connection": "googleslidesagent",
+      "resources": [
+        "service"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "agent"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "add",
+              "move",
+              "text",
+              "fill"
+            ]
+          },
+          "slide": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 100
+          },
+          "shape": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 100
+          },
+          "position": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "value": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 1024
+          }
+        },
+        "required": [
+          "kind",
+          "slide",
+          "shape",
+          "position",
+          "value"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "slide": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "shape": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 100
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "add",
+              "move",
+              "text",
+              "fill"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "before": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 1024
+          },
+          "after": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 1024
+          },
+          "overflowRisk": {
+            "type": "boolean"
+          },
+          "review": {
+            "type": "string",
+            "minLength": 44,
+            "maxLength": 44
+          }
+        },
+        "required": [
+          "id",
+          "slide",
+          "shape",
+          "kind",
+          "title",
+          "before",
+          "after",
+          "overflowRisk",
+          "review"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "googleslidesagent"
+        }
+      }
+    },
+    {
+      "id": "commit",
+      "name": "Apply to original",
+      "aliases": [
+        "提交到原件"
+      ],
+      "description": "Apply the exact reviewed change once. Require the same revision, then verify the result.",
+      "connection": "googleslidesagent",
+      "resources": [
+        "service"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "agent"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "add",
+              "move",
+              "text",
+              "fill"
+            ]
+          },
+          "slide": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 100
+          },
+          "shape": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 100
+          },
+          "position": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "value": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 1024
+          },
+          "review": {
+            "type": "string",
+            "minLength": 44,
+            "maxLength": 44
+          }
+        },
+        "required": [
+          "kind",
+          "slide",
+          "shape",
+          "position",
+          "value",
+          "review"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "slide": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "shape": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 100
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "add",
+              "move",
+              "text",
+              "fill"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "verified"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "slide",
+          "shape",
+          "kind",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "googleslidesagent"
+        }
+      }
+    }
+  ]
+}

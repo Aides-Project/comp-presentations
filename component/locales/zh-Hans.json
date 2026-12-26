@@ -1,6 +1,6 @@
 {
   "component.name": "演示文稿",
-  "component.description": "离线制作和审阅 PowerPoint 演示文稿，或选用 Mac 上的 Keynote 讲演来编辑副本、导出和放映幻灯片。",
+  "component.description": "离线审阅 PowerPoint 文件，在 Mac 上使用 Keynote，或编辑选定的 Google 幻灯片。",
   "connector.presentations.name": "已选演示文稿",
   "skill.present.name": "制作与审阅演示文稿",
   "ui.no_results": "没有结果",
@@ -223,5 +223,18 @@
   "ui.state.unknown": "状态未知",
   "op.outline": "PowerPoint 大纲",
   "op.inspect": "Keynote 幻灯片检查",
-  "field.id": "幻灯片 ID"
+  "field.id": "幻灯片 ID",
+  "connector.googleslides.name": "Google 幻灯片 · 手动",
+  "connector.googleslidesagent.name": "Google 幻灯片 · 本地对话",
+  "skill.googleslides.name": "审阅和修改所选 Google 幻灯片",
+  "connector.googleslidesagent.resourceHint": "通过此连接的 Google 文件选择器选择一份可查看或编辑的 Google 幻灯片。",
+  "connector.googleslides.resourceHint": "通过此连接的 Google 文件选择器选择一份可查看或编辑的 Google 幻灯片。",
+  "slides.op.outline": "读取幻灯片顺序",
+  "slides.op.page": "查看页内对象",
+  "slides.op.thumbnail": "预览这页幻灯片",
+  "slides.op.preview": "预览单项修改",
+  "slides.op.commit": "提交到原件",
+  "slides.op.open": "在 Google 幻灯片中打开原件",
+  "slides.op.create": "新建空白演示文稿",
+  "slides.op.export": "另存为 PowerPoint 副本"
 }

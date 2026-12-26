@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "id": "presentations",
   "name": "Presentations",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "minAidesVersion": "0.8.3",
-  "description": "Create and review PowerPoint decks offline, or choose Keynote on a Mac to edit copies, export slides and present.",
+  "description": "Review PowerPoint files offline, work with Keynote on a Mac or edit a selected Google Slides presentation.",
   "license": "MIT",
   "keywords": [
     "PPTX",
@@ -18,7 +18,9 @@
     "Apple Keynote",
     "讲演",
     "放映",
-    "PDF"
+    "PDF",
+    "Google Slides",
+    "Google 幻灯片"
   ],
   "connectors": [
     {
@@ -30,6 +32,16 @@
       "id": "applekeynote",
       "name": "Keynote on a Mac",
       "entry": "connector/applekeynote.json"
+    },
+    {
+      "id": "googleslides",
+      "name": "Google Slides · manual",
+      "entry": "connector/googleslides.json"
+    },
+    {
+      "id": "googleslidesagent",
+      "name": "Google Slides · local Chat",
+      "entry": "connector/googleslidesagent.json"
     }
   ],
   "skills": [
@@ -63,6 +75,20 @@
         "Keynote 主题",
         "编辑 Keynote 幻灯片",
         "导出 Keynote 副本"
+      ]
+    },
+    {
+      "id": "googleslides",
+      "name": "Review and revise selected Google Slides",
+      "entry": "skills/googleslides/SKILL.md",
+      "requires": [
+        "connector:googleslidesagent"
+      ],
+      "aliases": [
+        "Google Slides",
+        "Google 幻灯片",
+        "谷歌幻灯片排序",
+        "查看云端幻灯片形状"
       ]
     }
   ],
