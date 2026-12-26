@@ -1,0 +1,70 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.slidesexport.name",
+  "accessibility": "@l10n:view.slidesexport.name",
+  "emptyState": "@l10n:slides.empty",
+  "errorState": "@l10n:slides.error",
+  "state": {},
+  "dataSources": [
+    {
+      "id": "list",
+      "operation": "list",
+      "name": "@l10n:slides.list",
+      "input": {
+        "limit": 1,
+        "offset": 0
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "export",
+      "name": "@l10n:slides.op.export",
+      "operation": "export",
+      "input": {
+        "directory": "$data.list.directory"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:connector.googleslides.name"
+    },
+    {
+      "type": "navigation",
+      "target": "slides",
+      "title": "@l10n:slides.nav.slides"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:slides.help.export"
+    },
+    {
+      "type": "button",
+      "action": "export",
+      "title": "@l10n:slides.op.export"
+    },
+    {
+      "type": "result",
+      "action": "export",
+      "fields": [
+        "name",
+        "status",
+        "digest"
+      ],
+      "columns": {
+        "name": {
+          "label": "@l10n:slides.col.name"
+        },
+        "status": {
+          "label": "@l10n:slides.col.status"
+        },
+        "digest": {
+          "label": "@l10n:slides.col.digest"
+        }
+      },
+      "itemsKey": "items"
+    }
+  ]
+}

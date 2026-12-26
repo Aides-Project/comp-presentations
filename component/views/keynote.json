@@ -272,6 +272,20 @@
   ],
   "layout": [
     {
+      "type": "navigation",
+      "target": "slides",
+      "title": "@l10n:slides.nav.slides"
+    },
+    {
+      "type": "navigation",
+      "target": "editor",
+      "title": "@l10n:slides.nav.editor"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:slides.sources"
+    },
+    {
       "type": "binding",
       "title": "@l10n:connector.applekeynote.name"
     },

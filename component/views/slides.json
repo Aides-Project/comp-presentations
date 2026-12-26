@@ -1,0 +1,813 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.slides.name",
+  "accessibility": "@l10n:view.slides.name",
+  "emptyState": "@l10n:slides.empty",
+  "errorState": "@l10n:slides.error",
+  "state": {
+    "title": "",
+    "batch": 1,
+    "slide": "",
+    "objects": 1,
+    "position": 1,
+    "shape": "",
+    "replacement": "",
+    "fill": "blue"
+  },
+  "dataSources": [],
+  "actions": [
+    {
+      "id": "create",
+      "name": "@l10n:slides.op.create",
+      "operation": "create",
+      "input": {
+        "title": "$state.title"
+      }
+    },
+    {
+      "id": "open",
+      "name": "@l10n:slides.op.open",
+      "operation": "open",
+      "input": {}
+    },
+    {
+      "id": "outline",
+      "name": "@l10n:slides.op.outline",
+      "operation": "outline",
+      "input": {
+        "batch": "$state.batch"
+      }
+    },
+    {
+      "id": "page",
+      "name": "@l10n:slides.op.page",
+      "operation": "page",
+      "input": {
+        "slide": "$state.slide",
+        "batch": "$state.objects"
+      }
+    },
+    {
+      "id": "thumbnail",
+      "name": "@l10n:slides.op.thumbnail",
+      "operation": "thumbnail",
+      "input": {
+        "slide": "$state.slide"
+      }
+    },
+    {
+      "id": "reviewadd",
+      "name": "@l10n:slides.op.preview",
+      "operation": "preview",
+      "input": {
+        "kind": "add",
+        "slide": "",
+        "shape": "",
+        "position": "$state.position",
+        "value": ""
+      }
+    },
+    {
+      "id": "applyadd",
+      "name": "@l10n:slides.op.commit",
+      "operation": "commit",
+      "input": {
+        "kind": "add",
+        "slide": "",
+        "shape": "",
+        "position": "$state.position",
+        "value": "",
+        "review": "$result.review"
+      }
+    },
+    {
+      "id": "reviewmove",
+      "name": "@l10n:slides.op.preview",
+      "operation": "preview",
+      "input": {
+        "kind": "move",
+        "slide": "$state.slide",
+        "shape": "",
+        "position": "$state.position",
+        "value": ""
+      }
+    },
+    {
+      "id": "applymove",
+      "name": "@l10n:slides.op.commit",
+      "operation": "commit",
+      "input": {
+        "kind": "move",
+        "slide": "$state.slide",
+        "shape": "",
+        "position": "$state.position",
+        "value": "",
+        "review": "$result.review"
+      }
+    },
+    {
+      "id": "reviewtext",
+      "name": "@l10n:slides.op.preview",
+      "operation": "preview",
+      "input": {
+        "kind": "text",
+        "slide": "$state.slide",
+        "shape": "$state.shape",
+        "position": 1,
+        "value": "$state.replacement"
+      }
+    },
+    {
+      "id": "applytext",
+      "name": "@l10n:slides.op.commit",
+      "operation": "commit",
+      "input": {
+        "kind": "text",
+        "slide": "$state.slide",
+        "shape": "$state.shape",
+        "position": 1,
+        "value": "$state.replacement",
+        "review": "$result.review"
+      }
+    },
+    {
+      "id": "reviewfill",
+      "name": "@l10n:slides.op.preview",
+      "operation": "preview",
+      "input": {
+        "kind": "fill",
+        "slide": "$state.slide",
+        "shape": "$state.shape",
+        "position": 1,
+        "value": "$state.fill"
+      }
+    },
+    {
+      "id": "applyfill",
+      "name": "@l10n:slides.op.commit",
+      "operation": "commit",
+      "input": {
+        "kind": "fill",
+        "slide": "$state.slide",
+        "shape": "$state.shape",
+        "position": 1,
+        "value": "$state.fill",
+        "review": "$result.review"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:connector.googleslides.name"
+    },
+    {
+      "type": "navigation",
+      "target": "editor",
+      "title": "@l10n:slides.nav.editor"
+    },
+    {
+      "type": "navigation",
+      "target": "keynote",
+      "title": "@l10n:slides.nav.keynote"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:slides.sources"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:slides.help.access"
+    },
+    {
+      "type": "sheet",
+      "title": "@l10n:slides.sheet.create",
+      "children": [
+        {
+          "type": "binding",
+          "title": "@l10n:connector.googleslides.name"
+        },
+        {
+          "type": "input",
+          "id": "title",
+          "title": "@l10n:slides.input.title",
+          "required": true
+        },
+        {
+          "type": "text",
+          "text": "@l10n:slides.help.new"
+        },
+        {
+          "type": "button",
+          "action": "create",
+          "title": "@l10n:slides.op.create"
+        },
+        {
+          "type": "result",
+          "action": "create",
+          "fields": [
+            "title",
+            "id"
+          ],
+          "columns": {
+            "title": {
+              "label": "@l10n:slides.col.title"
+            },
+            "id": {
+              "label": "@l10n:slides.col.id"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "action": "open",
+      "title": "@l10n:slides.op.open"
+    },
+    {
+      "type": "result",
+      "action": "open",
+      "fields": [
+        "id",
+        "link"
+      ],
+      "columns": {
+        "id": {
+          "label": "@l10n:slides.col.id"
+        },
+        "link": {
+          "label": "@l10n:slides.col.link"
+        }
+      }
+    },
+    {
+      "type": "navigation",
+      "target": "slidesexport",
+      "title": "@l10n:slides.nav.slidesexport"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:slides.help.batch"
+    },
+    {
+      "type": "number",
+      "id": "batch",
+      "title": "@l10n:slides.input.batch",
+      "required": true,
+      "integer": true
+    },
+    {
+      "type": "button",
+      "action": "outline",
+      "title": "@l10n:slides.op.outline"
+    },
+    {
+      "type": "result",
+      "action": "outline",
+      "fields": [
+        "title",
+        "id",
+        "count",
+        "editable",
+        "more"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:slides.col.title"
+        },
+        "id": {
+          "label": "@l10n:slides.col.id"
+        },
+        "count": {
+          "label": "@l10n:slides.col.count"
+        },
+        "editable": {
+          "label": "@l10n:slides.col.editable"
+        },
+        "more": {
+          "label": "@l10n:slides.col.more"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "outline",
+      "fields": [
+        "position",
+        "title",
+        "slide",
+        "partial"
+      ],
+      "columns": {
+        "position": {
+          "label": "@l10n:slides.col.position"
+        },
+        "title": {
+          "label": "@l10n:slides.col.title"
+        },
+        "slide": {
+          "label": "@l10n:slides.col.slide"
+        },
+        "partial": {
+          "label": "@l10n:slides.col.partial"
+        }
+      },
+      "itemsKey": "slides"
+    },
+    {
+      "type": "input",
+      "id": "slide",
+      "title": "@l10n:slides.input.slide",
+      "required": true
+    },
+    {
+      "type": "number",
+      "id": "objects",
+      "title": "@l10n:slides.input.objects",
+      "required": true,
+      "integer": true
+    },
+    {
+      "type": "button",
+      "action": "page",
+      "title": "@l10n:slides.op.page"
+    },
+    {
+      "type": "result",
+      "action": "page",
+      "fields": [
+        "slide",
+        "position",
+        "more"
+      ],
+      "columns": {
+        "slide": {
+          "label": "@l10n:slides.col.slide"
+        },
+        "position": {
+          "label": "@l10n:slides.col.position"
+        },
+        "more": {
+          "label": "@l10n:slides.col.more"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "page",
+      "fields": [
+        "shape",
+        "kind",
+        "text",
+        "partial"
+      ],
+      "columns": {
+        "shape": {
+          "label": "@l10n:slides.col.shape"
+        },
+        "kind": {
+          "label": "@l10n:slides.col.kind"
+        },
+        "text": {
+          "label": "@l10n:slides.col.text"
+        },
+        "partial": {
+          "label": "@l10n:slides.col.partial"
+        }
+      },
+      "itemsKey": "objects"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:slides.help.thumbnail"
+    },
+    {
+      "type": "button",
+      "action": "thumbnail",
+      "title": "@l10n:slides.op.thumbnail"
+    },
+    {
+      "type": "result",
+      "action": "thumbnail",
+      "fields": [
+        "name",
+        "size"
+      ],
+      "columns": {
+        "name": {
+          "label": "@l10n:slides.col.name"
+        },
+        "size": {
+          "label": "@l10n:slides.col.size"
+        }
+      }
+    },
+    {
+      "type": "sheet",
+      "title": "@l10n:slides.sheet.add",
+      "children": [
+        {
+          "type": "binding",
+          "title": "@l10n:connector.googleslides.name"
+        },
+        {
+          "type": "number",
+          "id": "position",
+          "title": "@l10n:slides.input.position",
+          "required": true,
+          "integer": true
+        },
+        {
+          "type": "text",
+          "text": "@l10n:slides.help.impact"
+        },
+        {
+          "type": "button",
+          "action": "reviewadd",
+          "title": "@l10n:slides.op.preview"
+        },
+        {
+          "type": "result",
+          "action": "reviewadd",
+          "fields": [
+            "title",
+            "id",
+            "slide",
+            "shape",
+            "before",
+            "after",
+            "overflowRisk"
+          ],
+          "columns": {
+            "title": {
+              "label": "@l10n:slides.col.title"
+            },
+            "id": {
+              "label": "@l10n:slides.col.id"
+            },
+            "slide": {
+              "label": "@l10n:slides.col.slide"
+            },
+            "shape": {
+              "label": "@l10n:slides.col.shape"
+            },
+            "before": {
+              "label": "@l10n:slides.col.before"
+            },
+            "after": {
+              "label": "@l10n:slides.col.after"
+            },
+            "overflowRisk": {
+              "label": "@l10n:slides.col.overflowRisk"
+            }
+          }
+        },
+        {
+          "type": "button",
+          "action": "applyadd",
+          "title": "@l10n:slides.op.commit"
+        },
+        {
+          "type": "result",
+          "action": "applyadd",
+          "fields": [
+            "id",
+            "slide",
+            "shape",
+            "status"
+          ],
+          "columns": {
+            "id": {
+              "label": "@l10n:slides.col.id"
+            },
+            "slide": {
+              "label": "@l10n:slides.col.slide"
+            },
+            "shape": {
+              "label": "@l10n:slides.col.shape"
+            },
+            "status": {
+              "label": "@l10n:slides.col.status"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "sheet",
+      "title": "@l10n:slides.sheet.move",
+      "children": [
+        {
+          "type": "binding",
+          "title": "@l10n:connector.googleslides.name"
+        },
+        {
+          "type": "input",
+          "id": "slide",
+          "title": "@l10n:slides.input.slide",
+          "required": true
+        },
+        {
+          "type": "number",
+          "id": "position",
+          "title": "@l10n:slides.input.position",
+          "required": true,
+          "integer": true
+        },
+        {
+          "type": "text",
+          "text": "@l10n:slides.help.impact"
+        },
+        {
+          "type": "button",
+          "action": "reviewmove",
+          "title": "@l10n:slides.op.preview"
+        },
+        {
+          "type": "result",
+          "action": "reviewmove",
+          "fields": [
+            "title",
+            "id",
+            "slide",
+            "shape",
+            "before",
+            "after",
+            "overflowRisk"
+          ],
+          "columns": {
+            "title": {
+              "label": "@l10n:slides.col.title"
+            },
+            "id": {
+              "label": "@l10n:slides.col.id"
+            },
+            "slide": {
+              "label": "@l10n:slides.col.slide"
+            },
+            "shape": {
+              "label": "@l10n:slides.col.shape"
+            },
+            "before": {
+              "label": "@l10n:slides.col.before"
+            },
+            "after": {
+              "label": "@l10n:slides.col.after"
+            },
+            "overflowRisk": {
+              "label": "@l10n:slides.col.overflowRisk"
+            }
+          }
+        },
+        {
+          "type": "button",
+          "action": "applymove",
+          "title": "@l10n:slides.op.commit"
+        },
+        {
+          "type": "result",
+          "action": "applymove",
+          "fields": [
+            "id",
+            "slide",
+            "shape",
+            "status"
+          ],
+          "columns": {
+            "id": {
+              "label": "@l10n:slides.col.id"
+            },
+            "slide": {
+              "label": "@l10n:slides.col.slide"
+            },
+            "shape": {
+              "label": "@l10n:slides.col.shape"
+            },
+            "status": {
+              "label": "@l10n:slides.col.status"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "sheet",
+      "title": "@l10n:slides.sheet.text",
+      "children": [
+        {
+          "type": "binding",
+          "title": "@l10n:connector.googleslides.name"
+        },
+        {
+          "type": "input",
+          "id": "slide",
+          "title": "@l10n:slides.input.slide",
+          "required": true
+        },
+        {
+          "type": "input",
+          "id": "shape",
+          "title": "@l10n:slides.input.shape",
+          "required": true
+        },
+        {
+          "type": "multiline",
+          "id": "replacement",
+          "title": "@l10n:slides.input.replacement",
+          "required": true
+        },
+        {
+          "type": "text",
+          "text": "@l10n:slides.help.text"
+        },
+        {
+          "type": "text",
+          "text": "@l10n:slides.help.impact"
+        },
+        {
+          "type": "button",
+          "action": "reviewtext",
+          "title": "@l10n:slides.op.preview"
+        },
+        {
+          "type": "result",
+          "action": "reviewtext",
+          "fields": [
+            "title",
+            "id",
+            "slide",
+            "shape",
+            "before",
+            "after",
+            "overflowRisk"
+          ],
+          "columns": {
+            "title": {
+              "label": "@l10n:slides.col.title"
+            },
+            "id": {
+              "label": "@l10n:slides.col.id"
+            },
+            "slide": {
+              "label": "@l10n:slides.col.slide"
+            },
+            "shape": {
+              "label": "@l10n:slides.col.shape"
+            },
+            "before": {
+              "label": "@l10n:slides.col.before"
+            },
+            "after": {
+              "label": "@l10n:slides.col.after"
+            },
+            "overflowRisk": {
+              "label": "@l10n:slides.col.overflowRisk"
+            }
+          }
+        },
+        {
+          "type": "button",
+          "action": "applytext",
+          "title": "@l10n:slides.op.commit"
+        },
+        {
+          "type": "result",
+          "action": "applytext",
+          "fields": [
+            "id",
+            "slide",
+            "shape",
+            "status"
+          ],
+          "columns": {
+            "id": {
+              "label": "@l10n:slides.col.id"
+            },
+            "slide": {
+              "label": "@l10n:slides.col.slide"
+            },
+            "shape": {
+              "label": "@l10n:slides.col.shape"
+            },
+            "status": {
+              "label": "@l10n:slides.col.status"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "sheet",
+      "title": "@l10n:slides.sheet.fill",
+      "children": [
+        {
+          "type": "binding",
+          "title": "@l10n:connector.googleslides.name"
+        },
+        {
+          "type": "input",
+          "id": "slide",
+          "title": "@l10n:slides.input.slide",
+          "required": true
+        },
+        {
+          "type": "input",
+          "id": "shape",
+          "title": "@l10n:slides.input.shape",
+          "required": true
+        },
+        {
+          "type": "segmented",
+          "id": "fill",
+          "title": "@l10n:slides.input.fill",
+          "required": true,
+          "options": [
+            "blue",
+            "green",
+            "amber"
+          ],
+          "optionLabels": [
+            "@l10n:slides.blue",
+            "@l10n:slides.green",
+            "@l10n:slides.amber"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "@l10n:slides.help.impact"
+        },
+        {
+          "type": "button",
+          "action": "reviewfill",
+          "title": "@l10n:slides.op.preview"
+        },
+        {
+          "type": "result",
+          "action": "reviewfill",
+          "fields": [
+            "title",
+            "id",
+            "slide",
+            "shape",
+            "before",
+            "after",
+            "overflowRisk"
+          ],
+          "columns": {
+            "title": {
+              "label": "@l10n:slides.col.title"
+            },
+            "id": {
+              "label": "@l10n:slides.col.id"
+            },
+            "slide": {
+              "label": "@l10n:slides.col.slide"
+            },
+            "shape": {
+              "label": "@l10n:slides.col.shape"
+            },
+            "before": {
+              "label": "@l10n:slides.col.before"
+            },
+            "after": {
+              "label": "@l10n:slides.col.after"
+            },
+            "overflowRisk": {
+              "label": "@l10n:slides.col.overflowRisk"
+            }
+          }
+        },
+        {
+          "type": "button",
+          "action": "applyfill",
+          "title": "@l10n:slides.op.commit"
+        },
+        {
+          "type": "result",
+          "action": "applyfill",
+          "fields": [
+            "id",
+            "slide",
+            "shape",
+            "status"
+          ],
+          "columns": {
+            "id": {
+              "label": "@l10n:slides.col.id"
+            },
+            "slide": {
+              "label": "@l10n:slides.col.slide"
+            },
+            "shape": {
+              "label": "@l10n:slides.col.shape"
+            },
+            "status": {
+              "label": "@l10n:slides.col.status"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

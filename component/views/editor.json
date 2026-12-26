@@ -410,6 +410,20 @@
   ],
   "layout": [
     {
+      "type": "navigation",
+      "target": "slides",
+      "title": "@l10n:slides.nav.slides"
+    },
+    {
+      "type": "navigation",
+      "target": "keynote",
+      "title": "@l10n:slides.nav.keynote"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:slides.sources"
+    },
+    {
       "type": "picker",
       "id": "handle",
       "title": "@l10n:field.handle",

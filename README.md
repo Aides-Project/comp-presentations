@@ -1,5 +1,7 @@
 # Presentations
 
+[简体中文](README.zh-Hans.md)
+
 ## Overview
 
 Use Presentations to turn an outline into a PowerPoint deck, revise a template
@@ -7,8 +9,9 @@ or review slides before a talk. Version 1.0.0 works offline on selected PPTX
 files. It shows the structure of each slide and flags possible layout problems.
 Check the final appearance in a presentation viewer.
 
-The development version (1.2.0) includes a separate Keynote workflow on a
-Mac and read-only slide summaries in Chat.
+Development version 1.3.0 adds Google Slides alongside Keynote on a Mac
+and read-only PowerPoint and Keynote summaries in Chat. Google access
+requires reviewed registrations. This checkout has no production approval.
 The signed 1.0.0 release includes only the PowerPoint workflow.
 
 ## Features
@@ -20,6 +23,9 @@ The signed 1.0.0 release includes only the PowerPoint workflow.
 - Read speaker notes with separate permission and export reviewed text as UTF-8.
 - Work in English or Simplified Chinese in the native editor, or use the Skill
   in Chat for multi-step edits.
+- On a reviewed host, use Google Slides to inspect an outline and shapes,
+  preview one slide and review a change to the shared original. Save a
+  new PowerPoint copy separately.
 
 ## Getting started
 
@@ -32,8 +38,41 @@ The signed 1.0.0 release includes only the PowerPoint workflow.
    Choose the deck if more than one matches.
 4. To inspect slide details, enable **Browse slides** and the **Presentations**
    view on the same connection. Choose the deck and expand a slide.
+5. For Google Slides, choose the manual connection in Area settings,
+   authorize the intended account and select one Google presentation with
+   Picker. For a new file allow creation alone, enter a title, then select
+   the resulting file separately. Connect local Chat separately if needed.
 
 ## Examples
+
+### Update a selected Google Slides deck in development
+
+Ask “Show the slide IDs for both pages called Budget” or “找出两页标题都是预算的幻灯片 ID”.
+The local Chat Skill needs its own approved MCP connection, current file,
+display and local model grants. Choose the exact ID before requesting any
+change. Chat can check thumbnail dimensions. Use the manual page for pixels,
+opening, creation and export. An unavailable connection cannot be replaced
+by a Drive login or the other channel.
+
+In Google Slides, read the outline from batch 1. Copy the slide ID and
+inspect its objects from batch 1. Continue in batches of ten as needed.
+Use the small preview to check the slide. Each request obtains a fresh
+image. Refresh the outline if access or order changes.
+
+Choose a blank slide insertion or move by final one-based position. For an
+existing top-level shape, choose its ID and either replace the entire text
+(up to 1,024 UTF-8 bytes, no automatic fields) or choose a preset background.
+Review the change and target, then approve once. This edits the original
+and may affect all collaborators. Verify the receipt and inspect the
+original for changes in formatting or overflow. Partial text is an excerpt.
+A stale revision or changed order needs a fresh preview. On timeout check
+Activity and the actual file before taking another action.
+
+For a PPTX copy, grant storage, output folder lookup and export on the manual
+connection. Choose an output folder, open **Save a PPTX copy** and confirm
+the selected file and destination. The copy may include speaker notes.
+Export never grants PowerPoint access to the new file. Review conversions
+before sharing. The host limits export to 10,000,000 bytes.
 
 ### Draft or revise a PowerPoint deck
 
@@ -185,11 +224,27 @@ destination. Disconnecting and uninstalling do not delete your files.
 - The helper preserves the original layout relationship and uses explicit text
   boxes on new slides. The PowerPoint editor has no PDF export or pixel-accurate
   rendering. Check fonts, chart data, image fit and overflow in a viewer.
-- The development version (1.2.0) requires Aides 0.8.3 or later with file,
-  format, Apple v1 and chatSummary v1 support. Keynote actions require a Mac with
+- The development version (1.3.0) requires Aides 0.8.3 or later with file,
+  format, Apple v1, chatSummary v1 and ecosystemServices 2 support. Keynote actions require a Mac with
   Keynote and an interactive login.
+- Google Slides requires network access, a supported Google account, approved
+  projects and local tool reviews. Organization or region restrictions and
+  [project quotas](https://developers.google.com/workspace/guides/quota-usage-tiers)
+  apply. The Standard tier is capped. Check provider terms before enabling
+  any paid plan. Oversized responses and decks above 1,000 slides are refused.
 
 ## Permissions
+
+**Google Slides (development).** Both separate OAuth connections use OpenID
+and per-file access (`drive.file`). Manual reads use the Slides API and Drive
+metadata. A manual export also uses Drive export. Only the explicit local
+Chat connection uses the [official MCP tools](https://developers.google.com/workspace/guides/mcp-server-tools).
+The host excludes speaker notes and temporary URLs from model results.
+No background sync, Widget, indexing, cloud model use or automatic transfer.
+Disconnect each account in Aides and revoke the corresponding Google grants
+to retire access. Originals and exported files remain. Upgrading keeps the
+old bindings independent. If host support is missing keep the previous
+compatible package and existing grants.
 
 **PowerPoint.** Grant access only to the input files and destination you
 intend to use. Listing reveals the folder contents. Previewing a staged change
@@ -226,7 +281,13 @@ node .aides-tools/cli/index.mts package
 node .aides-tools/cli/index.mts verify dist/*.zip dist/*.sha256
 ~~~
 
-Use Node.js 24.12 or later and the [pinned component tools](.github/workflows/check.yml) with `chatSummary` v1 support. Use that revision for the commands above.
+Use Node.js 24.12 or later. For local 1.3.0 verification, substitute the
+reviewed ecosystem CLI checkout for .aides-tools throughout. Before release
+update all [workflow pins](.github/workflows/check.yml) together after that
+toolchain is published. Run `node "$AIDES_COMPONENT_CLI" publication check`.
+Preview slides.json and slidesexport.json with both languages in normal,
+empty, error and denied states. Use only synthetic files and a disposable
+host. Check old bindings, denial, stale revision, removal and rollback.
 
 In a disposable workspace, check both Chat examples with synthetic slides
 in English and Simplified Chinese. Expand each card and check Activity for

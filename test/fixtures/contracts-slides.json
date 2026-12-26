@@ -1,0 +1,468 @@
+[
+  {
+    "connector": "googleslides",
+    "operation": "outline",
+    "caller": "view",
+    "input": {
+      "batch": 1
+    },
+    "output": {
+      "id": "Selected_1",
+      "title": "Brief",
+      "editable": true,
+      "count": 2,
+      "more": false,
+      "slides": [
+        {
+          "position": 1,
+          "title": "Plan",
+          "slide": "p",
+          "partial": false
+        },
+        {
+          "position": 2,
+          "title": "Plan",
+          "slide": "p2",
+          "partial": false
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googleslides",
+    "operation": "outline",
+    "caller": "view",
+    "input": {
+      "batch": 1
+    },
+    "output": {
+      "id": "Selected_1",
+      "title": "Brief",
+      "editable": false,
+      "count": 0,
+      "more": false,
+      "slides": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googleslides",
+    "operation": "page",
+    "caller": "view",
+    "input": {
+      "slide": "p",
+      "batch": 1
+    },
+    "output": {
+      "slide": "p",
+      "position": 1,
+      "more": false,
+      "objects": [
+        {
+          "shape": "title_1",
+          "text": "预算",
+          "kind": "TEXT_BOX",
+          "partial": false
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googleslides",
+    "operation": "thumbnail",
+    "caller": "view",
+    "input": {
+      "slide": "p"
+    },
+    "output": {
+      "name": "slide.png",
+      "kind": "staged",
+      "size": 240,
+      "mediaType": "image/png",
+      "preview": {
+        "type": "bitmap",
+        "width": 1,
+        "height": 1,
+        "rgbx": "/////w==",
+        "page": 1,
+        "pages": 1
+      }
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googleslides",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "slide": "p",
+      "shape": "title_1",
+      "kind": "text",
+      "position": 1,
+      "value": "预算📊"
+    },
+    "output": {
+      "id": "Selected_1",
+      "title": "Brief",
+      "slide": "p",
+      "shape": "title_1",
+      "kind": "text",
+      "before": "预算",
+      "after": "预算📊",
+      "overflowRisk": true,
+      "review": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googleslides",
+    "operation": "commit",
+    "caller": "view",
+    "input": {
+      "slide": "p",
+      "shape": "title_1",
+      "kind": "text",
+      "position": 1,
+      "value": "预算📊",
+      "review": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    "output": {
+      "id": "Selected_1",
+      "slide": "p",
+      "shape": "title_1",
+      "kind": "text",
+      "status": "verified"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googleslides",
+    "operation": "commit",
+    "caller": "view",
+    "input": {
+      "slide": "p",
+      "shape": "title_1",
+      "kind": "text",
+      "position": 1,
+      "value": "预算📊"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googleslides",
+    "operation": "commit",
+    "caller": "view",
+    "input": {
+      "slide": "p",
+      "shape": "title_1",
+      "kind": "delete",
+      "position": 1,
+      "value": "预算📊",
+      "review": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googleslides",
+    "operation": "page",
+    "caller": "view",
+    "input": {
+      "slide": "p",
+      "batch": 1,
+      "includeNotes": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googleslides",
+    "operation": "outline",
+    "caller": "view",
+    "input": {
+      "batch": 1,
+      "resource": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googleslides",
+    "operation": "thumbnail",
+    "caller": "agent",
+    "input": {
+      "slide": "p"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googleslides",
+    "operation": "open",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "id": "Selected_1",
+      "link": "https://docs.google.com/presentation/d/Selected_1/edit"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googleslides",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "title": "Brief"
+    },
+    "output": {
+      "id": "Selected_1",
+      "title": "Brief"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googleslides",
+    "operation": "list",
+    "caller": "view",
+    "input": {
+      "offset": 0,
+      "limit": 1
+    },
+    "output": {
+      "items": [],
+      "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "offset": 0,
+      "more": false
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googleslides",
+    "operation": "export",
+    "caller": "view",
+    "input": {
+      "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    },
+    "output": {
+      "receipt": "finished",
+      "items": [
+        {
+          "index": 0,
+          "status": "ok",
+          "name": "Slides.pptx",
+          "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googleslides",
+    "operation": "create",
+    "caller": "agent",
+    "input": {
+      "title": "Brief"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googleslides",
+    "operation": "open",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "googleslides",
+    "operation": "export",
+    "caller": "agent",
+    "input": {
+      "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googleslidesagent",
+    "operation": "outline",
+    "caller": "agent",
+    "input": {
+      "batch": 1
+    },
+    "output": {
+      "id": "Selected_1",
+      "title": "Brief",
+      "editable": true,
+      "count": 2,
+      "more": false,
+      "slides": [
+        {
+          "position": 1,
+          "title": "Plan",
+          "slide": "p",
+          "partial": false
+        },
+        {
+          "position": 2,
+          "title": "Plan",
+          "slide": "p2",
+          "partial": false
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googleslidesagent",
+    "operation": "outline",
+    "caller": "agent",
+    "input": {
+      "batch": 1
+    },
+    "output": {
+      "id": "Selected_1",
+      "title": "Brief",
+      "editable": false,
+      "count": 0,
+      "more": false,
+      "slides": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googleslidesagent",
+    "operation": "page",
+    "caller": "agent",
+    "input": {
+      "slide": "p",
+      "batch": 1
+    },
+    "output": {
+      "slide": "p",
+      "position": 1,
+      "more": false,
+      "objects": [
+        {
+          "shape": "title_1",
+          "text": "预算",
+          "kind": "TEXT_BOX",
+          "partial": false
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googleslidesagent",
+    "operation": "thumbnail",
+    "caller": "agent",
+    "input": {
+      "slide": "p"
+    },
+    "output": {
+      "slide": "p",
+      "width": 200,
+      "height": 100
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googleslidesagent",
+    "operation": "preview",
+    "caller": "agent",
+    "input": {
+      "slide": "p",
+      "shape": "title_1",
+      "kind": "text",
+      "position": 1,
+      "value": "预算📊"
+    },
+    "output": {
+      "id": "Selected_1",
+      "title": "Brief",
+      "slide": "p",
+      "shape": "title_1",
+      "kind": "text",
+      "before": "预算",
+      "after": "预算📊",
+      "overflowRisk": true,
+      "review": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googleslidesagent",
+    "operation": "commit",
+    "caller": "agent",
+    "input": {
+      "slide": "p",
+      "shape": "title_1",
+      "kind": "text",
+      "position": 1,
+      "value": "预算📊",
+      "review": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    "output": {
+      "id": "Selected_1",
+      "slide": "p",
+      "shape": "title_1",
+      "kind": "text",
+      "status": "verified"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googleslidesagent",
+    "operation": "commit",
+    "caller": "agent",
+    "input": {
+      "slide": "p",
+      "shape": "title_1",
+      "kind": "text",
+      "position": 1,
+      "value": "预算📊"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googleslidesagent",
+    "operation": "commit",
+    "caller": "agent",
+    "input": {
+      "slide": "p",
+      "shape": "title_1",
+      "kind": "delete",
+      "position": 1,
+      "value": "预算📊",
+      "review": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googleslidesagent",
+    "operation": "page",
+    "caller": "agent",
+    "input": {
+      "slide": "p",
+      "batch": 1,
+      "includeNotes": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googleslidesagent",
+    "operation": "outline",
+    "caller": "agent",
+    "input": {
+      "batch": 1,
+      "resource": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googleslidesagent",
+    "operation": "thumbnail",
+    "caller": "view",
+    "input": {
+      "slide": "p"
+    },
+    "expect": "deny"
+  }
+]
