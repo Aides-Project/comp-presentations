@@ -118,6 +118,32 @@
   },
   {
     "connector": "googleslides",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "slide": "p",
+      "shape": "title_1",
+      "kind": "delete",
+      "position": 1,
+      "value": "预算📊"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googleslides",
+    "operation": "preview",
+    "caller": "agent",
+    "input": {
+      "slide": "p",
+      "shape": "title_1",
+      "kind": "text",
+      "position": 1,
+      "value": "预算📊"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googleslides",
     "operation": "commit",
     "caller": "view",
     "input": {
@@ -233,6 +259,26 @@
       "more": false
     },
     "expect": "accept"
+  },
+  {
+    "connector": "googleslides",
+    "operation": "list",
+    "caller": "view",
+    "input": {
+      "offset": 0,
+      "limit": 201
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googleslides",
+    "operation": "list",
+    "caller": "agent",
+    "input": {
+      "offset": 0,
+      "limit": 1
+    },
+    "expect": "deny"
   },
   {
     "connector": "googleslides",
@@ -386,6 +432,32 @@
       "review": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
     },
     "expect": "accept"
+  },
+  {
+    "connector": "googleslidesagent",
+    "operation": "preview",
+    "caller": "agent",
+    "input": {
+      "slide": "p",
+      "shape": "title_1",
+      "kind": "delete",
+      "position": 1,
+      "value": "预算📊"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googleslidesagent",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "slide": "p",
+      "shape": "title_1",
+      "kind": "text",
+      "position": 1,
+      "value": "预算📊"
+    },
+    "expect": "deny"
   },
   {
     "connector": "googleslidesagent",
