@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.3.0
+
+### Added
+
+- Switch between PowerPoint, Keynote and Google Slides. Google Slides
+  requires separate approval for manual use and local Chat. Existing
+  permissions stay unchanged.
+- Read the selected presentation’s outline and inspect slide objects.
+  Preview a blank slide insertion, a move, a text replacement or a fill
+  change before editing the original. If the revision changes, refresh
+  and review again.
+- In the manual view, create a blank presentation, open the original,
+  preview a slide or save a new PPTX copy. The copy may contain speaker
+  notes. Chat receives neither notes nor temporary image links.
+
 ## 1.2.0
 
 ### Added
