@@ -281,10 +281,8 @@ node .aides-tools/cli/index.mts package
 node .aides-tools/cli/index.mts verify dist/*.zip dist/*.sha256
 ~~~
 
-Use Node.js 24.12 or later. For local 1.3.0 verification, substitute the
-reviewed ecosystem CLI checkout for .aides-tools throughout. Before release
-update all [workflow pins](.github/workflows/check.yml) together after that
-toolchain is published. Run `node "$AIDES_COMPONENT_CLI" publication check`.
+Use Node.js 24.12 or later. Use the CLI and SDK from the
+[pinned revision](.github/workflows/check.yml) for ecosystemServices 2. Run `node "$AIDES_COMPONENT_CLI" publication check`.
 Preview slides.json and slidesexport.json with both languages in normal,
 empty, error and denied states. Use only synthetic files and a disposable
 host. Check old bindings, denial, stale revision, removal and rollback.
@@ -294,7 +292,7 @@ in English and Simplified Chinese. Expand each card and check Activity for
 duplicate requests. Verify a denied inspection yields no slide data and
 revoking the binding hides previous results. Use only silent test decks.
 
-Run the fixture cases with `node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts.json`. Keep both workflow references at the same verified commit. Use a disposable debug workspace to check the final archive and digest before requesting release approval. Production installation requires a compatible official signed catalog.
+Run the fixture cases with `node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts.json`. Keep all four workflow references at the same verified commit. Use a disposable debug workspace to check the final archive and digest before requesting release approval. Production installation requires a compatible official signed catalog.
 
 For an optional binary round trip use a disposable Python environment with python-pptx 1.0.2, lxml 6.2.1, Pillow 11.3.0 and openpyxl 3.1.5. Run `AIDES_OFFICE=/absolute/path/to/debug/AidesOffice python test/deck.py -v` locally. The synthetic template uses shared media and an internal link. The test also checks chart and workbook values with independent readers.
 
