@@ -1,17 +1,19 @@
 # Changelog
 
-## Unreleased
+## 1.3.0
 
 ### Added
 
-- Development version 1.3.0 adds separate Google Slides manual and local
-  Chat connections. Both require provider and host review. Choose one file,
-  read its outline, inspect page objects and review an edit against the
-  current revision. Manual actions include a temporary thumbnail, creation,
-  opening the selected file and saving a new PPTX copy.
-- Switch between the original PowerPoint and Keynote views and Google
-  Slides. No existing grant enables Google access. Requires Aides 0.8.3
-  with ecosystemServices 2.
+- Switch between PowerPoint, Keynote and Google Slides. Google Slides
+  requires separate approval for manual use and local Chat. Existing
+  permissions stay unchanged.
+- Read the selected presentation’s outline and inspect slide objects.
+  Preview a blank slide insertion, a move, a text replacement or a fill
+  change before editing the original. If the revision changes, refresh
+  and review again.
+- In the manual view, create a blank presentation, open the original,
+  preview a slide or save a new PPTX copy. The copy may contain speaker
+  notes. Chat receives neither notes nor temporary image links.
 
 ## 1.2.0
 
