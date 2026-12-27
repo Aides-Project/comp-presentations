@@ -32,7 +32,7 @@
 
 ## 使用要求 {#requirements}
 
-开发版需要 Aides 0.8.3 或更高版本及 ecosystemServices 2、文件和格式服务、Apple v1、chatSummary v1。旧宿主请保留兼容版本。PPTX 文件须未加密，最多 200 页、128 次编辑、15 个附件，总输入不超过 32 MiB。复杂动画、组合对象、宏、外链等可能导致拒绝。使用 Keynote 需目标 Mac 已安装应用且用户已登录。
+开发版需要 Aides 0.8.6 或更高版本及 ecosystemServices 2、文件和格式服务、Apple v1、chatSummary v1。旧宿主请保留兼容版本。PPTX 文件须未加密，最多 200 页、128 次编辑、15 个附件，总输入不超过 32 MiB。复杂动画、组合对象、宏、外链等可能导致拒绝。使用 Keynote 需目标 Mac 已安装应用且用户已登录。
 
 Google 幻灯片需要网络、服务准入和允许的 Google 账户，受地区、组织和[项目配额](https://developers.google.com/workspace/guides/quota-usage-tiers)限制。标准层有用量上限。切换付费方案前须自行核实费用。超过 1000 页或响应过大时会拒绝读取，导出上限为 1000 万字节。
 

@@ -7,7 +7,7 @@ import {join} from 'node:path'
 import en from '../component/locales/en.json' with {type:'json'}
 import zh from '../component/locales/zh-Hans.json' with {type:'json'}
 import page from '../component/views/editor.json' with {type:'json'}
-import connector from '../component/connector/presentations.json' with {type:'json'}
+import connector from '../component/connectors/presentations.json' with {type:'json'}
 
 const actions = Object.fromEntries(page.actions.map(a => [a.id,a]))
 const flatten = nodes => nodes.flatMap(n => [n,...flatten(n.children || [])])

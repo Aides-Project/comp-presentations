@@ -1,12 +1,12 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import manifest from '../component/component.json' with {type:'json'}
-import connector from '../component/connector/presentations.json' with {type:'json'}
+import connector from '../component/connectors/presentations.json' with {type:'json'}
 
 const byID = Object.fromEntries(connector.operations.map(op => [op.id, op]))
 
 test('Operations stay within the local binding and interactive callers', () => {
-  assert.equal(manifest.minAidesVersion, '0.8.3')
+  assert.equal(manifest.minAidesVersion, '0.8.6')
   assert.deepEqual(manifest.skills[0].requires, ['connector:presentations'])
   assert.deepEqual(connector.resources, [{id:'source',type:'directory'}])
   for (const op of connector.operations) {

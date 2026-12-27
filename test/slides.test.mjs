@@ -1,8 +1,8 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import manifest from '../component/component.json' with {type:'json'}
-import manual from '../component/connector/googleslides.json' with {type:'json'}
-import chat from '../component/connector/googleslidesagent.json' with {type:'json'}
+import manual from '../component/connectors/googleslides.json' with {type:'json'}
+import chat from '../component/connectors/googleslidesagent.json' with {type:'json'}
 import cases from './fixtures/contracts-slides.json' with {type:'json'}
 
 test('Upgrade keeps legacy entries and adds two independent Google grants',()=>{

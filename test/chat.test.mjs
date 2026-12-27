@@ -7,8 +7,8 @@ import {join} from 'node:path'
 import manifest from '../component/component.json' with {type:'json'}
 import editor from '../component/views/editor.json' with {type:'json'}
 import keynote from '../component/views/keynote.json' with {type:'json'}
-import powerpoint from '../component/connector/presentations.json' with {type:'json'}
-import apple from '../component/connector/applekeynote.json' with {type:'json'}
+import powerpoint from '../component/connectors/presentations.json' with {type:'json'}
+import apple from '../component/connectors/applekeynote.json' with {type:'json'}
 import en from '../component/locales/en.json' with {type:'json'}
 import zh from '../component/locales/zh-Hans.json' with {type:'json'}
 import cases from './fixtures/contracts-chat.json' with {type:'json'}

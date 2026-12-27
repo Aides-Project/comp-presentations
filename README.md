@@ -224,7 +224,7 @@ destination. Disconnecting and uninstalling do not delete your files.
 - The helper preserves the original layout relationship and uses explicit text
   boxes on new slides. The PowerPoint editor has no PDF export or pixel-accurate
   rendering. Check fonts, chart data, image fit and overflow in a viewer.
-- The development version (1.3.0) requires Aides 0.8.3 or later with file,
+- The development version (1.3.0) requires Aides 0.8.6 or later with file,
   format, Apple v1, chatSummary v1 and ecosystemServices 2 support. Keynote actions require a Mac with
   Keynote and an interactive login.
 - Google Slides requires network access, a supported Google account, approved

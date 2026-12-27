@@ -3,7 +3,7 @@
   "id": "presentations",
   "name": "Presentations",
   "version": "1.3.0",
-  "minAidesVersion": "0.8.3",
+  "minAidesVersion": "0.8.6",
   "description": "Review PowerPoint files offline, work with Keynote on a Mac or edit a selected Google Slides presentation.",
   "license": "MIT",
   "keywords": [
@@ -26,22 +26,22 @@
     {
       "id": "presentations",
       "name": "Selected presentations",
-      "entry": "connector/presentations.json"
+      "entry": "connectors/presentations.json"
     },
     {
       "id": "applekeynote",
       "name": "Keynote on a Mac",
-      "entry": "connector/applekeynote.json"
+      "entry": "connectors/applekeynote.json"
     },
     {
       "id": "googleslides",
       "name": "Google Slides · manual",
-      "entry": "connector/googleslides.json"
+      "entry": "connectors/googleslides.json"
     },
     {
       "id": "googleslidesagent",
       "name": "Google Slides · local Chat",
-      "entry": "connector/googleslidesagent.json"
+      "entry": "connectors/googleslidesagent.json"
     }
   ],
   "skills": [

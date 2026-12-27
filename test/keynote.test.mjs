@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {dirname,resolve} from 'node:path'
 import manifest from '../component/component.json' with {type:'json'}
-import connector from '../component/connector/applekeynote.json' with {type:'json'}
+import connector from '../component/connectors/applekeynote.json' with {type:'json'}
 import cases from './fixtures/contracts-keynote.json' with {type:'json'}
 
 const cli = process.env.AIDES_COMPONENT_CLI
